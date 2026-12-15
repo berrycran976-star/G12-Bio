@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Transport System in Organisms — Conceptual Note Article</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+    .concept-box {
+      background: linear-gradient(135deg, #fff1f2 0%, #f0fdfa 100%);
+      border-left: 4px solid #e11d48;
+    }
+    #three-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="bg-slate-900/95 backdrop-blur text-white border-b border-rose-500/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300 shrink-0">
+          <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-rose-400">Chapter 3 • Conceptual Note</div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Transport System in Organisms (သယ်ယူပို့ဆောင်ရေးစနစ်)</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+        <a href="#sec-3d" class="px-2.5 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-white font-semibold transition">3D Lab</a>
+        <a href="#sec-plant" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">3.1–3.4 Plant Transport</a>
+        <a href="#sec-animal" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">3.5–3.7 Heart &amp; Blood</a>
+        <a href="#sec-lymph" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">3.8 Lymphatic</a>
+        <a href="#sec-quiz" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Summary -->
+    <section class="article-card rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-rose-950 text-white border-0">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+          <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+          Mass Transport &amp; Circulation
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          အပင်များ၏ ရေ/အစာ ပို့ဆောင်မှုနှင့် လူသားတို့၏ နှလုံး၊ သွေးနှင့် Lymphatic စနစ်
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          သက်ရှိများ ကြီးထွားလာသည်နှင့်အမျှ SA:V Ratio ကျဆင်းလာသောကြောင့် Simple diffusion တစ်ခုတည်းဖြင့် မလုံလောက်ဘဲ <strong class="text-rose-300">Mass Transport System</strong> လိုအပ်လာသည်။ ဤဆောင်းပါးတွင် အပင်များ၏ <strong class="text-emerald-300">Xylem/Phloem, Apoplastic/Symplastic &amp; Translocation</strong> တို့နှင့် သတ္တဝါတို့၏ <strong class="text-rose-300">နှလုံး၊ Cardiac Cycle, ECG, Blood Clotting နှင့် Lymphatic System</strong> တို့ကို 3D နှင့် Diagram များဖြင့် ရှင်းလင်းထားပါသည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Lab -->
+    <section id="sec-3d" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">
+            Interactive 3D Lab
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">
+            နှလုံး (Heart)၊ အမြစ် (Root) နှင့် Xylem/Phloem 3D ပုံစံငယ်များ
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-model="heart" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white shadow-sm transition">
+            1. 4-Chambered Heart
+          </button>
+          <button type="button" data-model="root" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2. Root &amp; Casparian Strip
+          </button>
+          <button type="button" data-model="vascular" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            3. Xylem &amp; Phloem
+          </button>
+          <button type="button" id="toggle-spin" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="Auto-rotate toggle">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="three-viewport" class="relative w-full h-72 sm:h-80 bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+        <div id="three-fallback" class="hidden absolute inset-0 flex items-center justify-center text-slate-300 text-sm p-4 text-center">
+          3D WebGL Preview (Drag to rotate)
+        </div>
+        <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-[11px] text-rose-300 border border-slate-700 pointer-events-none">
+          Mouse / Touch ဖြင့် ဖိဆွဲ၍ 360° လှည့်ကြည့်နိုင်သည်
+        </div>
+      </div>
+
+      <div id="model-description" class="concept-box rounded-xl p-4 text-sm text-slate-700">
+        <strong class="text-rose-900">Human Heart (3.6):</strong> အပြာရောင် Right side သည် အောက်ဆီဂျင်နည်းသော Deoxygenated blood ကို အဆုတ်သို့ ပို့ဆောင်ပြီး အနီရောင် Left side (အထူးသဖြင့် ကြွက်သားထူသော Left Ventricle) သည် Oxygenated blood ကို တစ်ကိုယ်လုံးသို့ တွန်းပို့ပေးသည်။
+      </div>
+    </section>
+
+    <!-- Section 3.1-3.4: Plant Transport -->
+    <section id="sec-plant" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shrink-0">3.1</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Plant Transport Systems (အပင်သယ်ယူပို့ဆောင်ရေး)</h2>
+          <p class="text-sm text-slate-600">Xylem &amp; Phloem, Apoplastic &amp; Symplastic Pathways, Transpiration &amp; Translocation</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Xylem vs Phloem -->
+        <article class="article-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-emerald-900">3.1–3.2 Xylem နှင့် Phloem နှိုင်းယှဉ်ချက်</h3>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+              <strong class="text-sky-900">Xylem (ရေနှင့် သတ္တုဓာတ် ပို့ဆောင်ပြွန်):</strong>
+              <p class="text-slate-700 mt-1">Lignin ဖြင့် မာကျောနေသော ဆဲလ်သေများ (Tracheids &amp; Vessel elements) ဖြစ်သည်။ ရေနှင့် Dissolved minerals များကို အမြစ်မှ အရွက်သို့ <strong>တစ်လမ်းသွား (Unidirectional)</strong> ပို့ဆောင်သည်။</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <strong class="text-emerald-900">Phloem (အစာအာဟာရ ပို့ဆောင်ပြွန်):</strong>
+              <p class="text-slate-700 mt-1">Nucleus မပါသော <strong>Sieve tube elements</strong> နှင့် ATP ထုတ်ပေးသော <strong>Companion cells</strong> (ဆဲလ်အရှင်များ) ပါဝင်သည်။ Sucrose နှင့် Amino acids များကို Source မှ Sink သို့ <strong>နှစ်ဖက်သွား (Bidirectional)</strong> ပို့ဆောင်သည်။</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Apoplastic vs Symplastic SVG -->
+        <article class="article-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-emerald-900">3.3 Apoplastic &amp; Symplastic Pathways</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            အမြစ်ဆဲလ်များမှ Xylem သို့ ရေဝင်ရာတွင် <strong>Apoplastic</strong> (ဆဲလ်နံရံကြား) နှင့် <strong>Symplastic</strong> (Cytoplasm နှင့် Plasmodesmata) လမ်းကြောင်း (၂) ခု ရှိသည်။ Endodermis ရှိ ရေစိမ့်မဝင်သော <strong>Casparian strip (Suberin)</strong> သည် Apoplastic လမ်းကြောင်းကို ပိတ်ဆို့၍ ရေကို ဆဲလ်အတွင်းသို့ မဖြစ်မနေ ဖြတ်သန်းစေသည်။
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <svg viewBox="0 0 420 110" class="w-full h-auto" role="img" aria-label="Apoplastic and Symplastic Pathways">
+              <defs>
+                <marker id="arr-apo" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+                  <polygon points="0 0, 6 2.5, 0 5" fill="#0284c7" />
+                </marker>
+                <marker id="arr-sym" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+                  <polygon points="0 0, 6 2.5, 0 5" fill="#16a34a" />
+                </marker>
+              </defs>
+              <!-- Cells -->
+              <rect x="15" y="25" width="75" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+              <text x="52" y="55" font-size="9" font-weight="700" fill="#14532d" text-anchor="middle">Epidermis</text>
+
+              <rect x="102" y="25" width="85" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+              <text x="144" y="55" font-size="9" font-weight="700" fill="#14532d" text-anchor="middle">Cortex</text>
+
+              <rect x="200" y="25" width="80" height="55" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+              <text x="240" y="50" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Endodermis</text>
+              <line x1="240" y1="25" x2="240" y2="80" stroke="#dc2626" stroke-width="3.5" />
+              <text x="240" y="96" font-size="8" font-weight="700" fill="#dc2626" text-anchor="middle">Casparian Strip (Suberin)</text>
+
+              <rect x="295" y="25" width="95" height="55" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+              <text x="342" y="55" font-size="9.5" font-weight="700" fill="#075985" text-anchor="middle">Xylem Vessel</text>
+
+              <!-- Apoplastic Path (top wall) -->
+              <path d="M 15 20 L 234 20 L 234 45" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-apo)" />
+              <text x="125" y="13" font-size="8.5" font-weight="700" fill="#0369a1" text-anchor="middle">Apoplastic (Blocked at Casparian Strip)</text>
+
+              <!-- Symplastic Path (middle cytoplasm) -->
+              <line x1="35" y1="68" x2="310" y2="68" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr-sym)" />
+              <text x="145" y="96" font-size="8.5" font-weight="700" fill="#15803d" text-anchor="middle">Symplastic (Plasmodesmata)</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3.4 Transpiration & Translocation -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-emerald-900">3.4 Transpiration နှင့် Translocation (Pressure Flow Theory)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-bold text-slate-900">Transpiration (ရေငွေ့ပြန်ခြင်း)</h4>
+            <p class="text-slate-700">Stomata မှတစ်ဆင့် ရေငွေ့ဆုံးရှုံးခြင်းဖြစ်ပြီး အပင်အေးမြစေရန်၊ Mineral uptake နှင့် Turgidity ထိန်းသိမ်းရန် အရေးပါသည်။ Light, Temperature, Wind speed တိုးလျှင် မြန်ပြီး Humidity မြင့်လျှင် နှေးကွေးသည်။</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+            <h4 class="font-bold text-emerald-900">Pressure Flow Theory (Translocation)</h4>
+            <p class="text-slate-700"><strong>Source</strong> (အရွက်) တွင် Phloem ထဲသို့ Sucrose ထည့်သွင်း (Active loading) → Osmosis ဖြင့် Xylem မှ ရေဝင် → Hydrostatic pressure မြင့်တက်ပြီး <strong>Sink</strong> (အမြစ်/အသီး) ဆီသို့ Mass flow ဖြင့် စီးဆင်းသည်။</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3.5-3.7: Animal Circulatory System -->
+    <section id="sec-animal" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center text-sm shrink-0">3.6</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Animal Transport, Heart, Blood &amp; ECG</h2>
+          <p class="text-sm text-slate-600">Single vs Double Circulation, Cardiac Cycle (0.8s), Myogenic Control &amp; Blood Clotting</p>
+        </div>
+      </div>
+
+      <!-- Circulation Comparison & Blood Vessels -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="article-card rounded-2xl p-6 space-y-3">
+          <h3 class="text-lg font-bold text-rose-900">3.5 Open vs Closed &amp; Single vs Double Circulation</h3>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2">
+            <li><strong>Open Circulatory (Arthropods/Insects):</strong> သွေး (Hemolymph) သည် ကိုယ်ခန္ဓာအခေါင်း (Hemocoel) ထဲသို့ တိုက်ရိုက်စီးထွက်ပြီး ဖိအားနည်းသည်။</li>
+            <li><strong>Single Circulation (Fish):</strong> နှလုံးအခန်း (၂) ခန်းသာရှိပြီး သွေးသည် တစ်ပတ်လည်တိုင်း နှလုံးကို <strong>တစ်ကြိမ်သာ</strong> ဖြတ်သန်းသည် (Heart → Gills → Body → Heart)။</li>
+            <li><strong>Double Circulation (Mammals &amp; Birds):</strong> နှလုံးအခန်း (၄) ခန်းရှိပြီး <strong>Pulmonary circuit</strong> (အဆုတ်သို့) နှင့် <strong>Systemic circuit</strong> (တစ်ကိုယ်လုံးသို့) ဟူ၍ နှစ်ကြိမ်ဖြတ်သန်းကာ သွေးဖိအားမြင့်မားစွာ ပို့ဆောင်နိုင်သည်။</li>
+          </ul>
+        </article>
+
+        <article class="article-card rounded-2xl p-6 space-y-3">
+          <h3 class="text-lg font-bold text-rose-900">Arteries, Veins &amp; Capillaries</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-2.5 rounded-tl-lg">Vessel</th>
+                  <th class="p-2.5">Wall &amp; Lumen</th>
+                  <th class="p-2.5 rounded-tr-lg">Pressure &amp; Valves</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 font-bold text-rose-700">Arteries</td>
+                  <td class="p-2.5">Thick elastic/muscle wall, narrow lumen</td>
+                  <td class="p-2.5">High pressure, no valves</td>
+                </tr>
+                <tr class="bg-slate-50">
+                  <td class="p-2.5 font-bold text-blue-700">Veins</td>
+                  <td class="p-2.5">Thinner wall, wide lumen</td>
+                  <td class="p-2.5">Low pressure, <strong>semilunar valves</strong> prevent backflow</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-emerald-700">Capillaries</td>
+                  <td class="p-2.5">One-cell-thick endothelium</td>
+                  <td class="p-2.5">Site of O₂/CO₂ &amp; nutrient exchange</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Cardiac Cycle & ECG -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-rose-900">3.7 Cardiac Cycle (0.8s), Myogenic Control &amp; ECG</h3>
+            <p class="text-xs text-slate-600">အောက်ပါ ECG လှိုင်းအဆင့်များကို နှိပ်၍ နှလုံးလျှပ်စစ်စီးဆင်းမှုနှင့် ညှစ်အားအဆင့်များကို ကြည့်ပါ</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-ecg="p" class="ecg-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white">P Wave</button>
+            <button type="button" data-ecg="qrs" class="ecg-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">QRS Complex</button>
+            <button type="button" data-ecg="t" class="ecg-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">T Wave</button>
+            <button type="button" data-ecg="path" class="ecg-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SAN → Purkyne</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="md:col-span-6">
+            <svg viewBox="0 0 360 110" class="w-full h-auto" role="img" aria-label="ECG Waveform P QRS T">
+              <line x1="10" y1="75" x2="350" y2="75" stroke="#cbd5e1" stroke-width="1" />
+              <!-- ECG trace -->
+              <path d="M 15 75 L 65 75 Q 80 52 95 75 L 125 75 L 135 88 L 152 15 L 168 95 L 178 75 L 220 75 Q 245 45 270 75 L 345 75" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-linejoin="round" />
+              <text x="80" y="45" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">P</text>
+              <text x="152" y="10" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">R</text>
+              <text x="132" y="102" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">Q</text>
+              <text x="170" y="105" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">S</text>
+              <text x="245" y="42" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">T</text>
+            </svg>
+          </div>
+          <div id="ecg-info" class="md:col-span-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-rose-900">P Wave (Atrial Systole ~0.1s):</strong> <strong>SAN (Sinoatrial Node)</strong> မှ လျှပ်စစ်လှိုင်း စတင်ထုတ်လွှတ်ပြီး Atria နှစ်ခန်းလုံး ညှစ်၍ Ventricles ထဲသို့ သွေးပို့ချိန်ဖြစ်သည်။
+          </div>
+        </div>
+
+        <!-- Blood Clotting Cascade -->
+        <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200 text-xs sm:text-sm">
+          <div class="font-bold text-rose-900 mb-1.5">Blood Clotting Cascade (သွေးခဲခြင်း အဆင့်ဆင့်)</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 font-semibold">Damaged Tissue &amp; Platelets → Thromboplastin</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-rose-600"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 font-semibold">Prothrombin (+ Ca²⁺, Vit K) → Thrombin</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-rose-600"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-semibold">Fibrinogen → Insoluble Fibrin Mesh</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3.8: Lymphatic System -->
+    <section id="sec-lymph" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold flex items-center justify-center text-sm shrink-0">3.8</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">The Lymphatic System (ပြန်ရည်စနစ်)</h2>
+          <p class="text-sm text-slate-600">Tissue Fluid, Lacteals, Lymph Nodes နှင့် Thoracic Duct</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+          <h3 class="font-bold text-teal-900 mb-1">Tissue Fluid &amp; Lymph</h3>
+          <p class="text-slate-700">Capillary မှ ထွက်လာသော Tissue fluid အပိုများကို <strong>Lymphatic capillaries</strong> က စုပ်ယူပြီး <strong>Lymph</strong> အဖြစ် သွေးလည်ပတ်မှုစနစ်သို့ <strong>Thoracic duct</strong> မှတစ်ဆင့် ပြန်ပို့ပေးသည်။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+          <h3 class="font-bold text-teal-900 mb-1">Lacteals (အဆီစုပ်ယူခြင်း)</h3>
+          <p class="text-slate-700">အူသိမ် Villi အတွင်းရှိ <strong>Lacteals</strong> များသည် အစာချေပြီးသား အဆီ (Fatty acids/Chylomicrons) များကို စုပ်ယူသယ်ဆောင်ပေးသည်။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+          <h3 class="font-bold text-teal-900 mb-1">Lymph Nodes (ကိုယ်ခံအား)</h3>
+          <p class="text-slate-700">Lymph nodes များသည် ရောဂါပိုးမွှားများကို စစ်ထုတ်ဖယ်ရှားပေးပြီး <strong>Lymphocytes</strong> များ ထုတ်လုပ်ပေးသည်။</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concept Check Quiz -->
+    <section id="sec-quiz" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">Self-Check</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Chapter 3 Concept Quiz</h2>
+        </div>
+        <span id="quiz-score" class="text-sm font-bold text-rose-700 bg-rose-50 px-3 py-1 rounded-xl border border-rose-200">Score: 0 / 4</span>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // ECG Interactive
+    const ECG_DATA = {
+      p: `<strong class="text-rose-900">P Wave (Atrial Systole ~0.1s):</strong> <strong>SAN (Sinoatrial Node)</strong> မှ လျှပ်စစ်လှိုင်း စတင်ထုတ်လွှတ်ပြီး Atria နှစ်ခန်းလုံး ညှစ်၍ Ventricles ထဲသို့ သွေးပို့ချိန်ဖြစ်သည်။`,
+      qrs: `<strong class="text-rose-900">QRS Complex (Ventricular Systole ~0.3s):</strong> Ventricles များ ညှစ်အားပြင်းစွာ ကျုံ့ဝင်ချိန်ဖြစ်ပြီး AV valves ပိတ်သံ (<strong>"Lub"</strong>) ထွက်ပေါ်သည်။`,
+      t: `<strong class="text-rose-900">T Wave (Ventricular Diastole ~0.4s):</strong> Ventricles များ ပြန်လည်ပြေလျော့ (Repolarization) ချိန်ဖြစ်ပြီး Semilunar valves ပိတ်သံ (<strong>"Dub"</strong>) ထွက်ပေါ်သည်။`,
+      path: `<strong class="text-rose-900">Myogenic Conduction Pathway:</strong> <strong>SAN</strong> (Pacemaker) → Atria → <strong>AVN</strong> (ခေတ္တနှောင့်နှေး) → <strong>Bundle of His</strong> → <strong>Purkyne tissue</strong> (Ventricles အောက်ခြေ Apex မှ အပေါ်သို့ ညှစ်စေသည်)။`
+    };
+    document.querySelectorAll(".ecg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ecg-btn").forEach(b => {
+          b.className = "ecg-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        btn.className = "ecg-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white";
+        document.getElementById("ecg-info").innerHTML = ECG_DATA[btn.getAttribute("data-ecg")];
+      });
+    });
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. အပင်အမြစ်၏ Endodermis တွင် Apoplastic လမ်းကြောင်းကို ပိတ်ဆို့ထားသော ရေစိမ့်မဝင်သည့် အလွှာမှာ မည်သည်နည်း။",
+        options: ["Plasmodesmata", "Casparian strip (Suberin)", "Tonoplast"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Suberin ဖြင့် ဖွဲ့စည်းထားသော Casparian strip က Apoplastic လမ်းကြောင်းကို ပိတ်ဆို့၍ ရေကို Symplastic လမ်းကြောင်းသို့ ဝင်စေသည်။"
+      },
+      {
+        q: "2. နှလုံးခုန်နှုန်းကို စတင်ထိန်းချုပ်သော Pacemaker မှာ မည်သည်နည်း။",
+        options: ["AVN", "Purkyne tissue", "SAN (Sinoatrial node)"],
+        ans: 2,
+        exp: "မှန်ကန်ပါသည် — Right atrium ရှိ SAN သည် နှလုံးခုန်နှုန်းကို စတင်ပေးသော Pacemaker ဖြစ်သည်။"
+      },
+      {
+        q: "3. သွေးခဲခြင်းဖြစ်စဉ်တွင် Prothrombin ကို Thrombin အဖြစ် ပြောင်းလဲပေးပြီးနောက် Fibrinogen သည် မည်သည့်အရာအဖြစ် ပြောင်းလဲသနည်း။",
+        options: ["Insoluble Fibrin mesh", "Hemoglobin", "Thromboplastin"],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — Thrombin က Soluble Fibrinogen ကို Insoluble Fibrin အမျှင်ကွန်ရက်အဖြစ် ပြောင်းလဲပေးသည်။"
+      },
+      {
+        q: "4. အူသိမ် Villi အတွင်းရှိ အဆီဓာတ်စုပ်ယူသော Lymphatic vessel ကို မည်သို့ ခေါ်သနည်း။",
+        options: ["Thoracic duct", "Lacteal", "Sieve tube"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Lacteals များသည် အစာချေပြီးသား အဆီများကို စုပ်ယူပေးသည်။"
+      }
+    ];
+    let score = 0;
+    const answered = new Set();
+    document.getElementById("quiz-container").innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="font-semibold text-sm text-slate-900">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${item.options.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-rose-500 transition">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="quiz-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.getAttribute("data-q"));
+        const oIdx = Number(btn.getAttribute("data-o"));
+        if (answered.has(qIdx)) return;
+        answered.add(qIdx);
+        const item = QUIZ[qIdx];
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        expEl.classList.remove("hidden");
+        if (oIdx === item.ans) {
+          score++;
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-100 border border-emerald-500 text-emerald-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+          expEl.textContent = item.exp;
+        } else {
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-rose-100 border border-rose-500 text-rose-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200";
+          expEl.textContent = "မှားယွင်းနေပါသည်။ " + item.exp;
+        }
+        document.getElementById("quiz-score").textContent = `Score: ${score} / ${QUIZ.length}`;
+      });
+    });
+
+    // Three.js 3D Lab
+    let scene, camera, renderer, activeGroup;
+    let autoSpin = true;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+    let currentModel = "heart";
+
+    const MODEL_DESCS = {
+      heart: `<strong class="text-rose-900">Human Heart (3.6):</strong> အပြာရောင် Right side သည် အောက်ဆီဂျင်နည်းသော Deoxygenated blood ကို အဆုတ်သို့ ပို့ဆောင်ပြီး အနီရောင် Left side (အထူးသဖြင့် ကြွက်သားထူသော Left Ventricle) သည် Oxygenated blood ကို တစ်ကိုယ်လုံးသို့ တွန်းပို့ပေးသည်။`,
+      root: `<strong class="text-emerald-900">Root Cross-Section &amp; Casparian Strip (3.3):</strong> အစိမ်းရောင် Epidermis/Cortex အလွှာများမှ ဝင်လာသော ရေသည် အဝါရောင် Casparian strip (Endodermis) ကို ဖြတ်သန်းပြီးနောက် အလယ်ရှိ Xylem/Phloem ဆီသို့ ရောက်ရှိသည်။`,
+      vascular: `<strong class="text-sky-900">Xylem &amp; Phloem Vascular Bundle (3.1–3.2):</strong> ဘယ်ဘက်ရှိ အပြာရောင် Xylem ပြွန်သည် ရေကို အပေါ်သို့ တစ်လမ်းသွား ပို့ဆောင်ပြီး ညာဘက်ရှိ အစိမ်းရောင် Phloem (Sieve plate + Companion cell) သည် အစာကို နှစ်ဖက်သွား ပို့ဆောင်သည်။`
+    };
+
+    function initThree() {
+      const container = document.getElementById("three-viewport");
+      if (!window.THREE) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+        return;
+      }
+      try {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020617);
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 320;
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 1.0, 8.2);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const d1 = new THREE.DirectionalLight(0xfb7185, 1.0);
+        d1.position.set(5, 8, 6);
+        scene.add(d1);
+        const d2 = new THREE.DirectionalLight(0x38bdf8, 0.75);
+        d2.position.set(-6, -4, -4);
+        scene.add(d2);
+
+        buildHeartModel();
+
+        renderer.domElement.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging || !activeGroup) return;
+          activeGroup.rotation.y += (e.clientX - prevMouse.x) * 0.01;
+          activeGroup.rotation.x += (e.clientY - prevMouse.y) * 0.01;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          const nh = container.clientHeight;
+          if (nw > 0 && nh > 0) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        });
+
+        animate();
+      } catch (e) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+      }
+    }
+
+    function resetGroup() {
+      if (activeGroup) scene.remove(activeGroup);
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+    }
+
+    function buildHeartModel() {
+      resetGroup();
+      currentModel = "heart";
+      const blueMat = new THREE.MeshPhongMaterial({ color: 0x2563eb, transparent: true, opacity: 0.85 });
+      const redMat = new THREE.MeshPhongMaterial({ color: 0xe11d48, transparent: true, opacity: 0.88 });
+
+      // Right Atrium & Ventricle
+      const ra = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 20), blueMat);
+      ra.position.set(-0.75, 0.8, 0);
+      const rv = new THREE.Mesh(new THREE.ConeGeometry(0.85, 1.8, 20), blueMat);
+      rv.rotation.x = Math.PI;
+      rv.position.set(-0.65, -0.5, 0);
+
+      // Left Atrium & thicker Left Ventricle
+      const la = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 20), redMat);
+      la.position.set(0.75, 0.8, 0);
+      const lv = new THREE.Mesh(new THREE.ConeGeometry(1.05, 2.0, 20), redMat);
+      lv.rotation.x = Math.PI;
+      lv.position.set(0.65, -0.6, 0);
+
+      // Aorta & Pulmonary artery
+      const aorta = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.5, 14), redMat);
+      aorta.position.set(0.3, 1.6, -0.2);
+      const pulm = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 1.4, 14), blueMat);
+      pulm.position.set(-0.35, 1.55, 0.25);
+
+      activeGroup.add(ra, rv, la, lv, aorta, pulm);
+    }
+
+    function buildRootModel() {
+      resetGroup();
+      currentModel = "root";
+      const epi = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.3, 2.3, 1.0, 28, 1, true),
+        new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+      );
+      const endo = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.2, 1.2, 1.1, 24, 1, true),
+        new THREE.MeshPhongMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+      );
+      const xylem = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.45, 1.5, 16),
+        new THREE.MeshPhongMaterial({ color: 0x0ea5e9 })
+      );
+      activeGroup.add(epi, endo, xylem);
+      activeGroup.rotation.x = 0.55;
+    }
+
+    function buildVascularModel() {
+      resetGroup();
+      currentModel = "vascular";
+      // Xylem vessel (left)
+      const xTube = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.7, 0.7, 3.6, 20, 1, true),
+        new THREE.MeshPhongMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+      );
+      xTube.position.set(-1.3, 0, 0);
+
+      // Phloem sieve tube + sieve plate (right)
+      const pTube = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.65, 3.6, 20, 1, true),
+        new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+      );
+      pTube.position.set(1.0, 0, 0);
+      const plate = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.64, 0.64, 0.12, 20),
+        new THREE.MeshPhongMaterial({ color: 0xfacc15 })
+      );
+      plate.position.set(1.0, 0, 0);
+
+      // Companion cell
+      const comp = new THREE.Mesh(
+        new THREE.BoxGeometry(0.6, 2.2, 0.6),
+        new THREE.MeshPhongMaterial({ color: 0x34d399 })
+      );
+      comp.position.set(2.0, 0, 0);
+
+      activeGroup.add(xTube, pTube, plate, comp);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && !isDragging && activeGroup) {
+        activeGroup.rotation.y += 0.006;
+        if (currentModel === "heart") {
+          const s = 1 + Math.sin(Date.now() * 0.005) * 0.03;
+          activeGroup.scale.set(s, s, s);
+        } else {
+          activeGroup.scale.set(1, 1, 1);
+        }
+      }
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    document.querySelectorAll(".model-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-model");
+        document.querySelectorAll(".model-btn").forEach(b => {
+          b.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        });
+        btn.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white shadow-sm transition";
+        document.getElementById("model-description").innerHTML = MODEL_DESCS[m];
+        if (!scene) return;
+        if (m === "heart") buildHeartModel();
+        else if (m === "root") buildRootModel();
+        else buildVascularModel();
+      });
+    });
+
+    document.getElementById("toggle-spin").addEventListener("click", () => { autoSpin = !autoSpin; });
+
+    if (window.lucide) lucide.createIcons();
+    initThree();
+  </script>
+</body>
+</html>
