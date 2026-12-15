@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: Molecular Biology — Conceptual Note Article</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+    .concept-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border-left: 4px solid #2563eb;
+    }
+    #three-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="bg-slate-900/95 backdrop-blur text-white border-b border-blue-500/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 shrink-0">
+          <i data-lucide="dna" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-blue-400">Chapter 2 • Conceptual Note</div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Molecular Biology (မော်လီကျူး ဇီဝဗေဒ)</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+        <a href="#sec-3d" class="px-2.5 py-1.5 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white font-semibold transition">3D Lab</a>
+        <a href="#sec-2-1" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">2.1 DNA &amp; Replication</a>
+        <a href="#sec-2-2" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">2.2 Genetic Code</a>
+        <a href="#sec-2-3" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">2.3 Protein Synthesis</a>
+        <a href="#sec-2-4" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">2.4 Biotech</a>
+        <a href="#sec-quiz" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Summary -->
+    <section class="article-card rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white border-0">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          Molecular Blueprint of Life
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          DNA မှ Protein သို့ — မျိုးရိုးဗီဇ သတင်းအချက်အလက် စီးဆင်းပုံနှင့် ဇီဝနည်းပညာ
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          မော်လီကျူး ဇီဝဗေဒ (Molecular Biology) သည် သက်ရှိဆဲလ်များအတွင်းရှိ <strong class="text-blue-300">DNA နှင့် RNA တည်ဆောက်ပုံ</strong>၊ DNA ပွားများခြင်း (<strong class="text-blue-300">Replication</strong>)၊ <strong class="text-blue-300">Genetic Code</strong> မှတစ်ဆင့် ပရိုတင်းတည်ဆောက်ခြင်း (<strong class="text-blue-300">Transcription &amp; Translation</strong>) နှင့် ခေတ်မီ <strong class="text-blue-300">Recombinant DNA / GMO</strong> နည်းပညာများကို ရှင်းလင်းဖော်ပြသော အခန်းဖြစ်သည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Molecular Lab -->
+    <section id="sec-3d" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
+            Interactive 3D Molecular Lab
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">
+            DNA, Replication Fork နှင့် Ribosome 3D ပုံစံငယ်များ
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-model="dna" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm transition">
+            1. DNA Double Helix
+          </button>
+          <button type="button" data-model="fork" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2. Replication Fork
+          </button>
+          <button type="button" data-model="ribosome" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            3. Ribosome Translation
+          </button>
+          <button type="button" id="toggle-spin" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="Auto-rotate toggle">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="three-viewport" class="relative w-full h-72 sm:h-80 bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+        <div id="three-fallback" class="hidden absolute inset-0 flex items-center justify-center text-slate-300 text-sm p-4 text-center">
+          3D WebGL Preview (Drag to rotate)
+        </div>
+        <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-[11px] text-blue-300 border border-slate-700 pointer-events-none">
+          Mouse / Touch ဖြင့် ဖိဆွဲ၍ 360° လှည့်ကြည့်နိုင်သည်
+        </div>
+      </div>
+
+      <div id="model-description" class="concept-box rounded-xl p-4 text-sm text-slate-700">
+        <strong class="text-blue-900">DNA Double Helix (2.1.1):</strong> 5'→3' နှင့် 3'→5' Antiparallel ကြိုးနှစ်ချောင်းသည် အပြင်ဘက် Sugar-phosphate backbone နှင့် အတွင်းဘက် Nitrogenous bases (A=T, G≡C) များဖြင့် လိမ်ယှက်တည်ဆောက်ထားသည်။
+      </div>
+    </section>
+
+    <!-- Section 2.1: DNA, RNA & Replication -->
+    <section id="sec-2-1" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm shrink-0">2.1</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">DNA, RNA &amp; DNA Replication</h2>
+          <p class="text-sm text-slate-600">နျူကလိယက်အက်ဆစ် တည်ဆောက်ပုံနှင့် Semiconservative DNA ပွားများမှု</p>
+        </div>
+      </div>
+
+      <!-- DNA vs RNA Table -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">2.1.1–2.1.3 DNA နှင့် RNA နှိုင်းယှဉ်ချက်</h3>
+        <p class="text-sm text-slate-700">
+          လူသားတို့၏ Genome တွင် Base pairs ပေါင်း <strong>3.2 billion</strong> ခန့် ပါဝင်သည်။ DNA သည် <strong>Purines</strong> (Double-ring: Adenine [A], Guanine [G]) နှင့် <strong>Pyrimidines</strong> (Single-ring: Cytosine [C], Thymine [T]) တို့ဖြင့် <strong>A=T</strong> (Hydrogen bond ၂ ခု)၊ <strong>G≡C</strong> (Hydrogen bond ၃ ခု) အဖြစ် တွဲဖက်သည်။
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 rounded-tl-xl">လက္ခဏာ</th>
+                <th class="p-3">DNA (Deoxyribonucleic Acid)</th>
+                <th class="p-3 rounded-tr-xl">RNA (Ribonucleic Acid)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">သကြား (Sugar)</td>
+                <td class="p-3">Deoxyribose (O တစ်လုံးလျော့)</td>
+                <td class="p-3">Ribose</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-semibold text-slate-800">Bases</td>
+                <td class="p-3">A, G, C, <strong>Thymine (T)</strong></td>
+                <td class="p-3">A, G, C, <strong>Uracil (U)</strong></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-800">တည်ဆောက်ပုံ</td>
+                <td class="p-3">Double-stranded helix (5'→3' &amp; 3'→5' antiparallel)</td>
+                <td class="p-3">Single-stranded (mRNA, tRNA, rRNA)</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-semibold text-slate-800">အဓိကတာဝန်</td>
+                <td class="p-3">မျိုးရိုးဗီဇ သတင်းအချက်အလက် သိမ်းဆည်းခြင်း</td>
+                <td class="p-3">mRNA (သယ်ဆောင်)၊ tRNA (amino acid ပို့)၊ rRNA (Ribosome ဖွဲ့စည်း)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 2.1.4 DNA Replication Interactive Diagram -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">2.1.4 Semiconservative DNA Replication &amp; Enzymes</h3>
+            <p class="text-xs text-slate-600">Meselson &amp; Stahl (¹⁵N / ¹⁴N) စမ်းသပ်ချက်ဖြင့် သက်သေပြခဲ့သည့် DNA ပွားများပုံ</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">5' → 3' Synthesis</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          DNA ပွားများရာတွင် မိခင်ကြိုးတစ်ချောင်းစီသည် နမူနာ (Template) အဖြစ် ကျန်ရှိပြီး အသစ်ဖြစ်ပေါ်လာသော DNA နှစ်စုံလုံးတွင် မိခင်ကြိုးတစ်ချောင်း + အသစ်ကြိုးတစ်ချောင်း ပါဝင်သောကြောင့် <strong>Semiconservative Replication</strong> ဟု ခေါ်သည်။ အောက်ပါ Enzyme ခလုတ်များကို နှိပ်၍ တာဝန်တစ်ခုချင်းစီကို စစ်ဆေးပါ။
+        </p>
+
+        <!-- Replication Fork SVG -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <svg viewBox="0 0 460 140" class="w-full h-auto" role="img" aria-label="DNA Replication Fork">
+            <defs>
+              <marker id="arr-rep" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                <polygon points="0 0, 7 2.5, 0 5" fill="#2563eb" />
+              </marker>
+            </defs>
+            <!-- Parent Duplex (Right) -->
+            <line x1="270" y1="62" x2="440" y2="62" stroke="#1e293b" stroke-width="3" />
+            <line x1="270" y1="78" x2="440" y2="78" stroke="#1e293b" stroke-width="3" />
+            <text x="360" y="52" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">Parent DNA Duplex</text>
+
+            <!-- Topoisomerase -->
+            <circle cx="315" cy="70" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="315" y="96" font-size="8" font-weight="700" fill="#b45309" text-anchor="middle">Topoisomerase</text>
+
+            <!-- Helicase at Fork -->
+            <polygon points="240,70 272,50 272,90" fill="#10b981" opacity="0.88" />
+            <text x="256" y="42" font-size="8.5" font-weight="700" fill="#047857" text-anchor="middle">Helicase</text>
+
+            <!-- Upper Parent Strand (3' -> 5') -->
+            <path d="M 270 62 C 230 62, 210 28, 30 28" fill="none" stroke="#1e293b" stroke-width="2.5" />
+            <!-- Leading Strand (5' -> 3' continuous) -->
+            <line x1="40" y1="40" x2="215" y2="40" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr-rep)" />
+            <text x="128" y="20" font-size="9" font-weight="700" fill="#1d4ed8" text-anchor="middle">Leading Strand (5'→3' Continuous)</text>
+
+            <!-- Lower Parent Strand (5' -> 3') -->
+            <path d="M 270 78 C 230 78, 210 112, 30 112" fill="none" stroke="#1e293b" stroke-width="2.5" />
+            <!-- Lagging Strand (Okazaki fragments away from fork) -->
+            <line x1="215" y1="100" x2="155" y2="100" stroke="#e11d48" stroke-width="2.8" marker-end="url(#arr-rep)" />
+            <line x1="142" y1="100" x2="85" y2="100" stroke="#e11d48" stroke-width="2.8" marker-end="url(#arr-rep)" />
+            <line x1="72" y1="100" x2="25" y2="100" stroke="#e11d48" stroke-width="2.8" marker-end="url(#arr-rep)" />
+            <text x="128" y="130" font-size="9" font-weight="700" fill="#be123c" text-anchor="middle">Lagging Strand (Okazaki Fragments • Joined by Ligase)</text>
+          </svg>
+        </div>
+
+        <!-- Enzyme Selector Buttons -->
+        <div class="flex flex-wrap gap-1.5" id="enzyme-buttons">
+          <button type="button" data-enz="helicase" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white">Helicase</button>
+          <button type="button" data-enz="ssb" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SSB Proteins</button>
+          <button type="button" data-enz="topo" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Topoisomerase</button>
+          <button type="button" data-enz="primase" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Primase</button>
+          <button type="button" data-enz="pol3" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">DNA Pol III</button>
+          <button type="button" data-enz="pol1" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">DNA Pol I</button>
+          <button type="button" data-enz="ligase" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">DNA Ligase</button>
+          <button type="button" data-enz="telomere" class="enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Telomeres</button>
+        </div>
+        <div id="enzyme-info" class="concept-box rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>Helicase:</strong> Replication fork တွင် Hydrogen bonds များကို ဖြတ်တောက်၍ DNA နှစ်ပင်လိမ်ကြိုးကို ဖြည်ချပေး (Unwinds double helix) သည်။
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 2.2: Genetic Code -->
+    <section id="sec-2-2" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shrink-0">2.2</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">The Genetic Code (မျိုးရိုးဗီဇ ကုဒ်)</h2>
+          <p class="text-sm text-slate-600">Nucleotide ၃ လုံး (Triplet Codon) မှ Amino Acid တစ်လုံးသို့</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+          <div class="font-bold text-indigo-900 mb-1">1. Redundant (Degenerate)</div>
+          <p class="text-slate-700">Codon စုစုပေါင်း <strong>64</strong> ခုရှိပြီး Amino acid 20 မျိုးကို ကိုယ်စားပြုသောကြောင့် Amino acid တစ်မျိုးကို Codon တစ်ခုထက်ပို၍ သတ်မှတ်နိုင်သည် (သို့သော် မရှုပ်ထွေးပါ)။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+          <div class="font-bold text-indigo-900 mb-1">2. Continuous (Non-overlapping)</div>
+          <p class="text-slate-700">mRNA ပေါ်ရှိ Base များကို ကြားဖြတ်ခြင်း၊ ထပ်ခြင်းမရှိဘဲ ၃ လုံးတစ်တွဲ (Triplet) စီ ဆက်တိုက်ဖတ်ရှုသည်။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+          <div class="font-bold text-indigo-900 mb-1">3. Nearly Universal</div>
+          <p class="text-slate-700">ဘက်တီးရီးယားမှ လူသားအထိ သက်ရှိအားလုံးနီးပါးတွင် တူညီသော Genetic code ကို အသုံးပြုသောကြောင့် Genetic Engineering လုပ်နိုင်ခြင်းဖြစ်သည်။</p>
+        </div>
+      </div>
+
+      <!-- Interactive Codon Lookup -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <div class="text-xs font-bold text-slate-700">Interactive Codon Explorer (Start &amp; Stop Codons များကို နှိပ်ကြည့်ပါ)</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-codon="AUG" class="codon-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">AUG (Start)</button>
+          <button type="button" data-codon="UGG" class="codon-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700">UGG</button>
+          <button type="button" data-codon="GCU" class="codon-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700">GCU</button>
+          <button type="button" data-codon="UAA" class="codon-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 border border-rose-300 text-rose-800">UAA (Stop)</button>
+          <button type="button" data-codon="UAG" class="codon-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 border border-rose-300 text-rose-800">UAG (Stop)</button>
+          <button type="button" data-codon="UGA" class="codon-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 border border-rose-300 text-rose-800">UGA (Stop)</button>
+        </div>
+        <div id="codon-result" class="text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-lg border border-slate-200">
+          <strong>mRNA Codon: AUG</strong> → tRNA Anticodon: <strong>UAC</strong> → Amino Acid: <strong>Methionine (Start Codon)</strong> — Protein synthesis စတင်သည့် အချက်ပြကုဒ်။
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.3: Protein Synthesis -->
+    <section id="sec-2-3" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold flex items-center justify-center text-sm shrink-0">2.3</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Protein Synthesis (Central Dogma)</h2>
+          <p class="text-sm text-slate-600">Transcription → mRNA Modification → Translation</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2">
+          <h3 class="font-bold text-teal-900">2.3.1 Transcription (Nucleus အတွင်း)</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            RNA Polymerase သည် DNA ၏ <strong>Antisense (Template) strand</strong> (3'→5') ကို ဖတ်၍ 5'→3' ဦးတည်ချက်ဖြင့် mRNA ကို ကူးယူတည်ဆောက်သည်။ ရရှိသော mRNA သည် DNA ၏ <strong>Sense (Coding) strand</strong> နှင့် (T နေရာတွင် U ဖြစ်သည်မှလွဲ၍) တူညီသည်။
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+          <h3 class="font-bold text-blue-900">2.3.3 Translation (Ribosome ပေါ်တွင်)</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Ribosome တွင် <strong>A site</strong> (Aminoacyl — tRNA အသစ်ဝင်)၊ <strong>P site</strong> (Peptidyl — ကြီးထွားနေသော Polypeptide ကိုင်ထား) နှင့် <strong>E site</strong> (Exit — tRNA အလွတ်ထွက်) ဟူ၍ နေရာ (၃) ခု ပါရှိသည်။
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.3.2 mRNA Modification SVG -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+        <div class="text-xs font-bold text-slate-700">2.3.2 Eukaryotic mRNA Modification (RNA Processing)</div>
+        <svg viewBox="0 0 460 110" class="w-full h-auto" role="img" aria-label="mRNA Splicing and Processing">
+          <!-- Pre-mRNA -->
+          <text x="10" y="25" font-size="9" font-weight="700" fill="#334155">Pre-mRNA:</text>
+          <rect x="80" y="14" width="65" height="18" rx="4" fill="#3b82f6" />
+          <text x="112" y="26" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Exon 1</text>
+          <rect x="145" y="14" width="55" height="18" rx="4" fill="#cbd5e1" />
+          <text x="172" y="26" font-size="8" fill="#475569" text-anchor="middle">Intron 1</text>
+          <rect x="200" y="14" width="75" height="18" rx="4" fill="#3b82f6" />
+          <text x="237" y="26" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Exon 2</text>
+          <rect x="275" y="14" width="55" height="18" rx="4" fill="#cbd5e1" />
+          <text x="302" y="26" font-size="8" fill="#475569" text-anchor="middle">Intron 2</text>
+          <rect x="330" y="14" width="65" height="18" rx="4" fill="#3b82f6" />
+          <text x="362" y="26" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Exon 3</text>
+
+          <!-- Arrow down -->
+          <line x1="230" y1="36" x2="230" y2="62" stroke="#0d9488" stroke-width="2" />
+          <text x="238" y="53" font-size="8.5" font-weight="600" fill="#0f766e">5' Cap + Splicing (Introns removed) + 3' Poly-A Tail</text>
+
+          <!-- Mature mRNA -->
+          <text x="10" y="84" font-size="9" font-weight="700" fill="#0f766e">Mature mRNA:</text>
+          <rect x="80" y="72" width="42" height="18" rx="4" fill="#f59e0b" />
+          <text x="101" y="84" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">5' Cap</text>
+          <rect x="122" y="72" width="65" height="18" rx="4" fill="#2563eb" />
+          <text x="154" y="84" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Exon 1</text>
+          <rect x="187" y="72" width="75" height="18" rx="4" fill="#2563eb" />
+          <text x="224" y="84" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Exon 2</text>
+          <rect x="262" y="72" width="65" height="18" rx="4" fill="#2563eb" />
+          <text x="294" y="84" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">Exon 3</text>
+          <rect x="327" y="72" width="78" height="18" rx="4" fill="#10b981" />
+          <text x="366" y="84" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">3' Poly-A Tail</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 2.4: Techniques in Molecular Biology -->
+    <section id="sec-2-4" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-amber-600 text-white font-bold flex items-center justify-center text-sm shrink-0">2.4</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Techniques in Molecular Biology (GMOs &amp; Biotech)</h2>
+          <p class="text-sm text-slate-600">Recombinant DNA, Golden Rice နှင့် Xenotransplantation</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+          <h3 class="font-bold text-amber-900 mb-1">Recombinant DNA &amp; Vectors</h3>
+          <p class="text-slate-700 leading-relaxed">
+            လိုချင်သော Gene ကို <strong>Plasmid</strong> vector ထဲသို့ ထည့်သွင်းပြီး အပင်ဆဲလ်များထဲသို့ <strong><em>Agrobacterium tumefaciens</em></strong> ဘက်တီးရီးယား (သို့မဟုတ်) <strong>Gene gun</strong> ဖြင့် ပို့ဆောင်သည်။
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-yellow-50/70 border border-yellow-200">
+          <h3 class="font-bold text-yellow-900 mb-1">Golden Rice (GM Crop)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            Vitamin A ချို့တဲ့မှုကို ကာကွယ်ရန် ဆန်စေ့အတွင်း <strong>Beta-carotene</strong> (Vitamin A ရှေ့ပြေးဓာတ်) ထုတ်လုပ်နိုင်အောင် ဗီဇပြုပြင်ထားသော ရွှေရောင်ဆန်ဖြစ်သည်။
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+          <h3 class="font-bold text-rose-900 mb-1">GM Animals &amp; Xenotransplantation</h3>
+          <p class="text-slate-700 leading-relaxed">
+            တိရစ္ဆာန်များမှ ဆေးဘက်ဝင် ပရိုတင်းများ ထုတ်လုပ်ခြင်းနှင့် ဗီဇပြုပြင်ထားသော တိရစ္ဆာန် (ဥပမာ — ဝက်) ၏ ကိုယ်တွင်းအင်္ဂါများကို လူသားတွင် အစားထိုးကုသခြင်း (<strong>Xenotransplantation</strong>)။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concept Check Quiz -->
+    <section id="sec-quiz" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">Self-Check</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Chapter 2 Concept Quiz</h2>
+        </div>
+        <span id="quiz-score" class="text-sm font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-xl border border-blue-200">Score: 0 / 4</span>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Enzyme info
+    const ENZ_DATA = {
+      helicase: `<strong>Helicase:</strong> Replication fork တွင် Hydrogen bonds များကို ဖြတ်တောက်၍ DNA နှစ်ပင်လိမ်ကြိုးကို ဖြည်ချပေး (Unwinds double helix) သည်။`,
+      ssb: `<strong>Single-Strand Binding Proteins (SSB):</strong> ဖြည်ချပြီးသား DNA တစ်ချောင်းစီကို ပြန်မပူးကပ်စေရန် ထိန်းပေးထားသည်။`,
+      topo: `<strong>Topoisomerase:</strong> Replication fork ရှေ့ဘက်တွင် DNA ကြိုးလိမ်ကျစ်ခြင်း (Supercoiling / strain) မဖြစ်အောင် ဖြေလျှော့ပေးသည်။`,
+      primase: `<strong>Primase:</strong> DNA Polymerase III အလုပ်စတင်နိုင်ရန် RNA primer အတိုလေးတစ်ခု တည်ဆောက်ပေးသည်။`,
+      pol3: `<strong>DNA Polymerase III:</strong> 5'→3' ဦးတည်ချက်ဖြင့် Nucleotide အသစ်များကို ဆက်တိုက်တပ်ဆင်ပေးသည် (Leading strand နှင့် Okazaki fragments)။`,
+      pol1: `<strong>DNA Polymerase I:</strong> RNA primer များကို ဖယ်ရှားပြီး DNA nucleotides များဖြင့် အစားထိုးပေးသည်။`,
+      ligase: `<strong>DNA Ligase:</strong> Lagging strand ရှိ Okazaki fragments များကြားမှ ပြတ်တောက်နေသော Sugar-phosphate backbone ကို ဂဟေဆော်ချိတ်ဆက်ပေးသည်။`,
+      telomere: `<strong>Telomeres:</strong> Chromosome အစွန်းများတွင် ပါရှိသော <strong>TTAGGG / TAAGGG</strong> ထပ်ကျော့ Base များဖြစ်ပြီး DNA ပွားများစဉ် မျိုးရိုးဗီဇအချက်အလက် မဆုံးရှုံးအောင် ကာကွယ်ပေးသည်။`
+    };
+    document.querySelectorAll(".enz-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".enz-btn").forEach(b => {
+          b.className = "enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        btn.className = "enz-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white";
+        document.getElementById("enzyme-info").innerHTML = ENZ_DATA[btn.getAttribute("data-enz")];
+      });
+    });
+
+    // Codon Explorer
+    const CODON_DATA = {
+      AUG: `<strong>mRNA Codon: AUG</strong> → tRNA Anticodon: <strong>UAC</strong> → Amino Acid: <strong>Methionine (Start Codon)</strong> — Protein synthesis စတင်သည့် အချက်ပြကုဒ်။`,
+      UGG: `<strong>mRNA Codon: UGG</strong> → tRNA Anticodon: <strong>ACC</strong> → Amino Acid: <strong>Tryptophan</strong> (Codon တစ်ခုတည်းသာ ရှိသော Amino acid)။`,
+      GCU: `<strong>mRNA Codon: GCU</strong> → tRNA Anticodon: <strong>CGA</strong> → Amino Acid: <strong>Alanine</strong> (GCC, GCA, GCG တို့ကလည်း Alanine ကိုပင် ကိုယ်စားပြုသည် — Redundancy)။`,
+      UAA: `<strong>mRNA Codon: UAA</strong> → <strong>Stop Codon</strong> — Amino acid မသတ်မှတ်ဘဲ Release factor ဝင်ရောက်ကာ Translation ကို ရပ်တန့်စေသည်။`,
+      UAG: `<strong>mRNA Codon: UAG</strong> → <strong>Stop Codon</strong> — Translation ရပ်တန့်သည့် အချက်ပြကုဒ်။`,
+      UGA: `<strong>mRNA Codon: UGA</strong> → <strong>Stop Codon</strong> — Translation ရပ်တန့်သည့် အချက်ပြကုဒ်။`
+    };
+    document.querySelectorAll(".codon-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("codon-result").innerHTML = CODON_DATA[btn.getAttribute("data-codon")];
+      });
+    });
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. Eukaryotic mRNA ပြုပြင်မှု (Modification) တွင် မည်သည့်အပိုင်းများကို ဖယ်ရှားပစ်သနည်း။",
+        options: ["Exons", "Introns", "5' Cap နှင့် Poly-A tail"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Non-coding ဖြစ်သော Introns များကို Splicing ဖြင့် ဖယ်ရှားပြီး Exons များကို ပြန်ဆက်သည်။"
+      },
+      {
+        q: "2. DNA Replication တွင် Lagging strand ၌ ဖြစ်ပေါ်သော DNA အပိုင်းအစများကို မည်သို့ ခေါ်သနည်း။",
+        options: ["Okazaki fragments", "Telomeres", "Spliceosomes"],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — Okazaki fragments များကို DNA Ligase ဖြင့် ပြန်လည်ဆက်စပ်ပေးသည်။"
+      },
+      {
+        q: "3. Golden Rice တွင် မည်သည့် ဓာတ်ပေါင်း ထုတ်လုပ်နိုင်ရန် ဗီဇပြုပြင်ထားသနည်း။",
+        options: ["Insulin", "Beta-carotene (Vitamin A precursor)", "Hirudin"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Beta-carotene ထုတ်လုပ်နိုင်ရန် ဗီဇပြုပြင်ထားခြင်း ဖြစ်သည်။"
+      },
+      {
+        q: "4. Meselson နှင့် Stahl တို့သည် DNA Replication ၏ မည်သည့် Model ကို သက်သေပြခဲ့သနည်း။",
+        options: ["Conservative model", "Dispersive model", "Semiconservative model"],
+        ans: 2,
+        exp: "မှန်ကန်ပါသည် — ¹⁵N နှင့် ¹⁴N isotope များသုံး၍ Semiconservative model ကို သက်သေပြခဲ့သည်။"
+      }
+    ];
+    let score = 0;
+    const answered = new Set();
+    document.getElementById("quiz-container").innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="font-semibold text-sm text-slate-900">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${item.options.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-blue-500 transition">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="quiz-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.getAttribute("data-q"));
+        const oIdx = Number(btn.getAttribute("data-o"));
+        if (answered.has(qIdx)) return;
+        answered.add(qIdx);
+        const item = QUIZ[qIdx];
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        expEl.classList.remove("hidden");
+        if (oIdx === item.ans) {
+          score++;
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-100 border border-emerald-500 text-emerald-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+          expEl.textContent = item.exp;
+        } else {
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-rose-100 border border-rose-500 text-rose-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200";
+          expEl.textContent = "မှားယွင်းနေပါသည်။ " + item.exp;
+        }
+        document.getElementById("quiz-score").textContent = `Score: ${score} / ${QUIZ.length}`;
+      });
+    });
+
+    // Three.js 3D Lab
+    let scene, camera, renderer, activeGroup;
+    let autoSpin = true;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    const MODEL_DESCS = {
+      dna: `<strong class="text-blue-900">DNA Double Helix (2.1.1):</strong> 5'→3' နှင့် 3'→5' Antiparallel ကြိုးနှစ်ချောင်းသည် အပြင်ဘက် Sugar-phosphate backbone နှင့် အတွင်းဘက် Nitrogenous bases (A=T, G≡C) များဖြင့် လိမ်ယှက်တည်ဆောက်ထားသည်။`,
+      fork: `<strong class="text-emerald-900">DNA Replication Fork (2.1.4):</strong> အစိမ်းရောင် Helicase က DNA နှစ်ပင်လိမ်ကို ဖြည်ချပေးနေစဉ် အပြာရောင် Leading strand သည် တစ်ဆက်တည်း ပွားများပြီး အနီရောင် Lagging strand သည် Okazaki fragments များအဖြစ် ပွားများသည်။`,
+      ribosome: `<strong class="text-purple-900">Ribosome Translation Complex (2.3.3):</strong> Ribosome (Large &amp; Small subunits) အတွင်း mRNA ကြိုးဖြတ်သန်းစဉ် A, P, E site များ၌ tRNA များ ဝင်ရောက်၍ Polypeptide ကြိုးရှည်ကို တည်ဆောက်ပေးနေပုံ။`
+    };
+
+    function initThree() {
+      const container = document.getElementById("three-viewport");
+      if (!window.THREE) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+        return;
+      }
+      try {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020617);
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 320;
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 0.8, 9);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const d1 = new THREE.DirectionalLight(0x60a5fa, 1.1);
+        d1.position.set(5, 8, 6);
+        scene.add(d1);
+        const d2 = new THREE.DirectionalLight(0x34d399, 0.65);
+        d2.position.set(-6, -4, -4);
+        scene.add(d2);
+
+        buildDNAModel();
+
+        renderer.domElement.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging || !activeGroup) return;
+          activeGroup.rotation.y += (e.clientX - prevMouse.x) * 0.01;
+          activeGroup.rotation.x += (e.clientY - prevMouse.y) * 0.01;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          const nh = container.clientHeight;
+          if (nw > 0 && nh > 0) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        });
+
+        animate();
+      } catch (e) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+      }
+    }
+
+    function resetGroup() {
+      if (activeGroup) scene.remove(activeGroup);
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+    }
+
+    function buildDNAModel() {
+      resetGroup();
+      const sphereGeo = new THREE.SphereGeometry(0.18, 14, 14);
+      const rungGeo = new THREE.CylinderGeometry(0.05, 0.05, 2.8, 10);
+      const matA = new THREE.MeshPhongMaterial({ color: 0x3b82f6 });
+      const matB = new THREE.MeshPhongMaterial({ color: 0x10b981 });
+      const matR = new THREE.MeshPhongMaterial({ color: 0xe2e8f0 });
+
+      for (let i = 0; i < 16; i++) {
+        const a = i * 0.48;
+        const y = (i - 8) * 0.36;
+        const x1 = Math.cos(a) * 1.4;
+        const z1 = Math.sin(a) * 1.4;
+        const s1 = new THREE.Mesh(sphereGeo, matA);
+        s1.position.set(x1, y, z1);
+        const s2 = new THREE.Mesh(sphereGeo, matB);
+        s2.position.set(-x1, y, -z1);
+        const rung = new THREE.Mesh(rungGeo, matR);
+        rung.position.set(0, y, 0);
+        rung.rotation.z = Math.PI / 2;
+        rung.rotation.y = -a;
+        activeGroup.add(s1, s2, rung);
+      }
+      activeGroup.rotation.z = 0.25;
+    }
+
+    function buildForkModel() {
+      resetGroup();
+      // Helicase ring
+      const helicase = new THREE.Mesh(
+        new THREE.TorusGeometry(0.65, 0.22, 16, 32),
+        new THREE.MeshPhongMaterial({ color: 0x10b981 })
+      );
+      helicase.rotation.y = Math.PI / 2;
+      helicase.position.set(0.3, 0, 0);
+      activeGroup.add(helicase);
+
+      // Parent duplex (right)
+      const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.6, 12), new THREE.MeshPhongMaterial({ color: 0x94a3b8 }));
+      p1.rotation.z = Math.PI / 2; p1.position.set(1.8, 0.25, 0);
+      const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.6, 12), new THREE.MeshPhongMaterial({ color: 0x94a3b8 }));
+      p2.rotation.z = Math.PI / 2; p2.position.set(1.8, -0.25, 0);
+      activeGroup.add(p1, p2);
+
+      // Forked upper & lower strands + Leading (blue) + Okazaki (rose)
+      const up = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.2, 12), new THREE.MeshPhongMaterial({ color: 0x3b82f6 }));
+      up.rotation.z = 1.25; up.position.set(-1.3, 0.85, 0);
+      const low = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.2, 12), new THREE.MeshPhongMaterial({ color: 0x64748b }));
+      low.rotation.z = -1.25; low.position.set(-1.3, -0.85, 0);
+      activeGroup.add(up, low);
+
+      [-0.4, -1.3, -2.2].forEach((x, idx) => {
+        const ok = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.65, 10), new THREE.MeshPhongMaterial({ color: 0xf43f5e }));
+        ok.rotation.z = -1.25;
+        ok.position.set(x, -0.45 - idx * 0.28, 0.2);
+        activeGroup.add(ok);
+      });
+    }
+
+    function buildRibosomeModel() {
+      resetGroup();
+      const large = new THREE.Mesh(
+        new THREE.SphereGeometry(1.5, 24, 24),
+        new THREE.MeshPhongMaterial({ color: 0x6366f1, transparent: true, opacity: 0.45 })
+      );
+      large.scale.set(1.3, 0.9, 1.0);
+      large.position.set(0, 0.6, 0);
+
+      const small = new THREE.Mesh(
+        new THREE.SphereGeometry(1.1, 20, 20),
+        new THREE.MeshPhongMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.5 })
+      );
+      small.scale.set(1.3, 0.6, 0.9);
+      small.position.set(0, -0.65, 0);
+
+      const mrna = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.1, 5.2, 14),
+        new THREE.MeshPhongMaterial({ color: 0xf59e0b })
+      );
+      mrna.rotation.z = Math.PI / 2;
+      mrna.position.set(0, -0.2, 0.3);
+
+      // tRNA in P & A sites
+      const tP = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.0, 0.35), new THREE.MeshPhongMaterial({ color: 0x10b981 }));
+      tP.position.set(-0.4, 0.35, 0.2);
+      const tA = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.0, 0.35), new THREE.MeshPhongMaterial({ color: 0xf43f5e }));
+      tA.position.set(0.5, 0.35, 0.2);
+
+      // Polypeptide chain
+      for (let i = 0; i < 5; i++) {
+        const aa = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), new THREE.MeshPhongMaterial({ color: 0xfacc15 }));
+        aa.position.set(-0.4 - i * 0.15, 1.1 + i * 0.32, 0.2);
+        activeGroup.add(aa);
+      }
+
+      activeGroup.add(large, small, mrna, tP, tA);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && !isDragging && activeGroup) {
+        activeGroup.rotation.y += 0.006;
+      }
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    document.querySelectorAll(".model-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-model");
+        document.querySelectorAll(".model-btn").forEach(b => {
+          b.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        });
+        btn.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm transition";
+        document.getElementById("model-description").innerHTML = MODEL_DESCS[m];
+        if (!scene) return;
+        if (m === "dna") buildDNAModel();
+        else if (m === "fork") buildForkModel();
+        else buildRibosomeModel();
+      });
+    });
+
+    document.getElementById("toggle-spin").addEventListener("click", () => { autoSpin = !autoSpin; });
+
+    if (window.lucide) lucide.createIcons();
+    initThree();
+  </script>
+</body>
+</html>
