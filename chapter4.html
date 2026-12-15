@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Diseases in Plants and Animals — Conceptual Note Article</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #faf8f6;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+    .concept-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%);
+      border-left: 4px solid #d97706;
+    }
+    #three-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0.75rem;
+    }
+    .svg-btn { cursor: pointer; transition: all 0.2s ease; }
+    .svg-btn:hover rect, .svg-btn.active rect {
+      stroke-width: 2.5;
+      filter: drop-shadow(0 4px 6px rgba(217, 119, 6, 0.25));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="bg-slate-900/95 backdrop-blur text-white border-b border-amber-500/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">Chapter 4 • Conceptual Note</div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Diseases in Plants and Animals (အပင်နှင့် သတ္တဝါ ရောဂါများ)</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+        <a href="#sec-3d" class="px-2.5 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white font-semibold transition">3D Lab</a>
+        <a href="#sec-plant" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">4.1 Plant Diseases</a>
+        <a href="#sec-cvd" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">4.2.1 CVD</a>
+        <a href="#sec-malaria" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">4.2.2 Malaria</a>
+        <a href="#sec-quiz" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Summary -->
+    <section class="article-card rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950 text-white border-0">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          <i data-lucide="microscope" class="w-3.5 h-3.5"></i>
+          Pathology &amp; Epidemiology
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          အပင်ရောဂါဖြစ်စဉ်၊ နှလုံးသွေးကြောရောဂါ (CVD) နှင့် ငှက်ဖျားရောဂါ (Malaria)
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          ဤအခန်းတွင် အပင်ရောဂါများ ဖြစ်ပွားစေသော <strong class="text-amber-300">Disease Triangle</strong> နှင့် Pathogens များ၊ လူသားတို့၏ မကူးစက်နိုင်သော <strong class="text-rose-300">Cardiovascular Diseases (Atherosclerosis, MI, Stroke)</strong> နှင့် ကူးစက်ရောဂါ <strong class="text-emerald-300">Malaria (<em>Plasmodium</em> Life Cycle &amp; Biological Control)</strong> တို့ကို 3D ပုံစံငယ်များ၊ Diagram များဖြင့် စနစ်တကျ ရှင်းလင်းထားပါသည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Lab -->
+    <section id="sec-3d" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+            Interactive 3D Lab
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">
+            Atherosclerosis, Disease Triangle နှင့် Infected RBC 3D ပုံစံငယ်များ
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-model="artery" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-sm transition">
+            1. Artery Atherosclerosis
+          </button>
+          <button type="button" data-model="triangle" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2. Disease Triangle
+          </button>
+          <button type="button" data-model="rbc" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            3. Malaria Infected RBC
+          </button>
+          <button type="button" id="toggle-spin" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="Auto-rotate toggle">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="three-viewport" class="relative w-full h-72 sm:h-80 bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+        <div id="three-fallback" class="hidden absolute inset-0 flex items-center justify-center text-slate-300 text-sm p-4 text-center">
+          3D WebGL Preview (Drag to rotate)
+        </div>
+        <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-[11px] text-amber-300 border border-slate-700 pointer-events-none">
+          Mouse / Touch ဖြင့် ဖိဆွဲ၍ 360° လှည့်ကြည့်နိုင်သည်
+        </div>
+      </div>
+
+      <div id="model-description" class="concept-box rounded-xl p-4 text-sm text-slate-700">
+        <strong class="text-amber-900">Artery Atherosclerosis (4.2.1):</strong> သွေးလွှတ်ကြောအတွင်းနံရံ၌ အဝါရောင် အဆီခဲ (Atheroma plaque) စုပုံလာခြင်းကြောင့် သွေးကြောအပေါက် (Lumen) ကျဉ်းမြောင်းသွားပြီး သွေးစီးဆင်းမှု အဟန့်အတား ဖြစ်စေပုံ။
+      </div>
+    </section>
+
+    <!-- Section 4.1: Plant Diseases -->
+    <section id="sec-plant" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shrink-0">4.1</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Plant Diseases (အပင်ရောဂါများ)</h2>
+          <p class="text-sm text-slate-600">Disease Triangle, Signs vs Symptoms, Pathogens &amp; Control</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Disease Triangle Interactive -->
+        <article class="article-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-emerald-900">4.1.1 The Plant Disease Triangle</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            အပင်ရောဂါတစ်ခု ဖြစ်ပွားရန် <strong>Host</strong>, <strong>Pathogen</strong> နှင့် <strong>Environment</strong> ဟူသော အချက် (၃) ချက်စလုံး တစ်ပြိုင်နက်တည်း ကိုက်ညီရန် လိုအပ်သည်။ အောက်ပါ Triangle အစိတ်အပိုင်းတစ်ခုခုကို နှိပ်၍ ကြည့်ပါ။
+          </p>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <svg viewBox="0 0 380 155" class="w-full h-auto" role="img" aria-label="Plant Disease Triangle">
+              <polygon points="190,28 70,130 310,130" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" />
+              <text x="190" y="96" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">DISEASE</text>
+
+              <g class="svg-btn active" data-tri="host">
+                <rect x="135" y="6" width="110" height="30" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+                <text x="190" y="25" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">Susceptible Host</text>
+              </g>
+
+              <g class="svg-btn" data-tri="pathogen">
+                <rect x="12" y="116" width="120" height="30" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+                <text x="72" y="135" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">Virulent Pathogen</text>
+              </g>
+
+              <g class="svg-btn" data-tri="env">
+                <rect x="242" y="116" width="126" height="30" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+                <text x="305" y="135" font-size="10" font-weight="700" fill="#075985" text-anchor="middle">Favorable Env.</text>
+              </g>
+            </svg>
+          </div>
+          <div id="tri-info" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-slate-700">
+            <strong>Susceptible Host:</strong> ရောဂါဒဏ် ခံနိုင်ရည်နည်းသော လက်ခံအပင်။ (ရောဂါခံနိုင်ရည်ရှိသော မျိုးကွဲများ စိုက်ပျိုးခြင်းဖြင့် ဤအချက်ကို ဖြတ်တောက်နိုင်သည်)
+          </div>
+        </article>
+
+        <!-- Signs vs Symptoms & Pathogens -->
+        <article class="article-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-emerald-900">4.1.2–4.1.4 Signs vs Symptoms, Pathogens &amp; Control</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <strong class="text-amber-900">Signs (ပိုးမွှားကိုယ်တိုင်၏ လက္ခဏာ)</strong>
+              <p class="text-slate-700 mt-1">ရောဂါပိုးမွှားကိုယ်တိုင်ကို မြင်တွေ့ရခြင်း (ဥပမာ — မှိုမျှင် Mycelium, Spores, Bacterial ooze)။</p>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <strong class="text-rose-900">Symptoms (အပင်၏ တုံ့ပြန်ပြောင်းလဲမှု)</strong>
+              <p class="text-slate-700 mt-1">အပင်တွင် ဖြစ်ပေါ်သော ပြောင်းလဲမှု (ဥပမာ — Wilting ညှိုးခြင်း, Chlorosis အဝါရောင်သန်းခြင်း, Necrosis ဆဲလ်သေခြင်း, Galls)။</p>
+            </div>
+          </div>
+
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
+            <li><strong>Pathogens (၄) မျိုး:</strong> <strong>Fungi</strong> (Rusts, Mildews — အများဆုံး), <strong>Bacteria</strong> (Blights, Soft rot), <strong>Viruses</strong> (Mosaic — အင်းဆက် Vector မှတစ်ဆင့်ကူး), <strong>Nematodes</strong> (Root-knot galls)။</li>
+            <li><strong>Control Methods:</strong> <strong>Biological</strong> (သဘာဝရန်သူပိုးများ သုံးခြင်း), <strong>Physical</strong> (အပူပေးခြင်း၊ မီးရှို့ဖျက်ဆီးခြင်း), <strong>Chemical</strong> (Fungicides, Bactericides)။</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4.2.1: Non-infectious CVD -->
+    <section id="sec-cvd" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center text-sm shrink-0">4.2.1</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Non-Infectious Diseases: Cardiovascular Diseases (CVD)</h2>
+          <p class="text-sm text-slate-600">Atherosclerosis, Angina, Myocardial Infarction, Stroke နှင့် DVT</p>
+        </div>
+      </div>
+
+      <!-- CVD Progression Diagram -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+        <div class="text-xs font-bold text-slate-700 mb-2">CVD ဖြစ်ပွားမှု အဆင့်ဆင့်</div>
+        <div class="flex items-center gap-2 min-w-max text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 font-semibold text-amber-900">Endothelial Damage</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-rose-600"></i>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 font-semibold text-amber-900">Atheroma (Fatty Plaque)</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-rose-600"></i>
+          <span class="px-3 py-1.5 rounded-lg bg-orange-100 border border-orange-300 font-semibold text-orange-900">Plaque Rupture &amp; Thrombosis</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-rose-600"></i>
+          <span class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold">MI (Heart) / Stroke (Brain)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+          <h3 class="font-bold text-rose-900">အဓိက CVD ရောဂါများ</h3>
+          <ul class="space-y-1 text-slate-700 list-disc list-inside">
+            <li><strong>Angina:</strong> Coronary artery ကျဉ်း၍ နှလုံးကြွက်သား အောက်ဆီဂျင်နည်းပြီး ရင်ဘတ်အောင့်ခြင်း။</li>
+            <li><strong>Myocardial Infarction (Heart Attack):</strong> Coronary artery လုံးဝပိတ်ဆို့၍ နှလုံးကြွက်သား သေဆုံးခြင်း။</li>
+            <li><strong>Stroke:</strong> ဦးနှောက်သွေးကြော ပိတ်ဆို့ခြင်း (သို့) ပေါက်ထွက်ခြင်း။</li>
+            <li><strong>DVT (Deep Vein Thrombosis):</strong> ခြေထောက်သွေးပြန်ကြောအတွင်း သွေးခဲပိတ်ဆို့ခြင်း။</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-slate-900">Risk Factors &amp; Prevention</h3>
+          <ul class="space-y-1 text-slate-700 list-disc list-inside">
+            <li><strong>Non-modifiable (ပြောင်းလဲ၍မရ):</strong> Age, Sex, Genetics (မိသားစုရာဇဝင်)။</li>
+            <li><strong>Modifiable (ပြောင်းလဲကာကွယ်နိုင်):</strong> Smoking, Hypertension (သွေးတိုး), High Cholesterol, Obesity, Sedentary lifestyle, Diabetes။</li>
+            <li><strong>Treatment:</strong> Statins (ကိုလက်စထရောလျှော့), Antihypertensives, Anticoagulants (Aspirin), Stent/Bypass surgery။</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4.2.2: Infectious Diseases & Malaria -->
+    <section id="sec-malaria" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold flex items-center justify-center text-sm shrink-0">4.2.2</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Infectious Diseases &amp; Malaria (<em>Plasmodium</em> Life Cycle)</h2>
+          <p class="text-sm text-slate-600">Endemic / Epidemic / Pandemic, Malaria Transmission, Diagnosis &amp; Vector Control</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+          <strong class="text-teal-900">Endemic:</strong> ဒေသတစ်ခုအတွင်း ပုံမှန်အမြဲတမ်း ရှိနေသော ရောဂါ။
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <strong class="text-amber-900">Epidemic:</strong> ဒေသတစ်ခုအတွင်း ရုတ်တရက် အစုလိုက်အပြုံလိုက် ကူးစက်ပျံ့နှံ့ခြင်း။
+        </div>
+        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+          <strong class="text-rose-900">Pandemic:</strong> တိုက်ကြီးများကျော်၍ တစ်ကမ္ဘာလုံးအတိုင်းအတာဖြင့် ကူးစက်ပျံ့နှံ့ခြင်း။
+        </div>
+      </div>
+
+      <!-- Interactive Malaria Life Cycle -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold text-slate-800"><em>Plasmodium</em> (Malaria) Life Cycle — အဆင့်တစ်ခုချင်းစီကို နှိပ်ကြည့်ပါ</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-mal="1" class="mal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-600 text-white">1. Sporozoites</button>
+            <button type="button" data-mal="2" class="mal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700">2. Liver Stage</button>
+            <button type="button" data-mal="3" class="mal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700">3. RBC Cycle</button>
+            <button type="button" data-mal="4" class="mal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700">4. Mosquito Vector</button>
+          </div>
+        </div>
+        <div id="mal-info" class="p-3.5 rounded-xl bg-white border border-teal-200 text-xs sm:text-sm text-slate-700">
+          <strong>1. Transmission (Sporozoites):</strong> ရောဂါပိုးသယ်ဆောင်ထားသော Female <strong><em>Anopheles</em></strong> ခြင်မ ကိုက်လိုက်သည့်အခါ တံတွေးမှတစ်ဆင့် <strong>Sporozoites</strong> များ လူ့သွေးကြောထဲသို့ ဝင်ရောက်လာသည်။
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-slate-700">
+        <strong>Diagnosis, Treatment &amp; Biological Control:</strong> ငှက်ဖျားစစ်ဆေးရာတွင် Blood smear နှင့် <strong>Dip stick (RDT)</strong> ကို သုံးသည်။ ကုသရာတွင် Artemisinin-based combination therapy (ACT) နှင့် Quinine တို့ကို သုံးပြီး၊ ခြင်လောက်လန်း နှိမ်နင်းရာတွင် ငါးမျိုးစိတ် <strong><em>Gambusia affinis</em></strong> နှင့် ဘက်တီးရီးယား <strong><em>Bacillus thuringiensis</em></strong> တို့ကို Biological control အဖြစ် အသုံးပြုသည်။
+      </div>
+    </section>
+
+    <!-- Concept Check Quiz -->
+    <section id="sec-quiz" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">Self-Check</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Chapter 4 Concept Quiz</h2>
+        </div>
+        <span id="quiz-score" class="text-sm font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">Score: 0 / 4</span>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Disease Triangle Interaction
+    const TRI_DATA = {
+      host: `<strong>Susceptible Host:</strong> ရောဂါဒဏ် ခံနိုင်ရည်နည်းသော လက်ခံအပင်။ (ရောဂါခံနိုင်ရည်ရှိသော မျိုးကွဲများ စိုက်ပျိုးခြင်းဖြင့် ဤအချက်ကို ဖြတ်တောက်နိုင်သည်)`,
+      pathogen: `<strong>Virulent Pathogen:</strong> ရောဂါဖြစ်စေနိုင်စွမ်းရှိသော Fungi, Bacteria, Viruses, Nematodes များ။ (Fungicides နှင့် Biological control ဖြင့် ထိန်းချုပ်နိုင်သည်)`,
+      env: `<strong>Favorable Environment:</strong> ရောဂါပိုးပွားများရန် သင့်လျော်သော စိုထိုင်းဆ၊ အပူချိန်နှင့် လေဝင်လေထွက်အခြေအနေ။ (စိုက်ပျိုးမှုအကွာအဝေး ချိန်ညှိခြင်းဖြင့် လျှော့ချနိုင်သည်)`
+    };
+    document.querySelectorAll(".svg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".svg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tri-info").innerHTML = TRI_DATA[btn.getAttribute("data-tri")];
+      });
+    });
+
+    // Malaria Life Cycle
+    const MAL_DATA = {
+      1: `<strong>1. Transmission (Sporozoites):</strong> ရောဂါပိုးသယ်ဆောင်ထားသော Female <strong><em>Anopheles</em></strong> ခြင်မ ကိုက်လိုက်သည့်အခါ တံတွေးမှတစ်ဆင့် <strong>Sporozoites</strong> များ လူ့သွေးကြောထဲသို့ ဝင်ရောက်လာသည်။`,
+      2: `<strong>2. Liver Stage:</strong> Sporozoites များသည် အသည်းဆဲလ် (Hepatocytes) များအတွင်းသို့ ဝင်ရောက်ပွားများပြီး <strong>Merozoites</strong> များအဖြစ် သွေးကြောထဲသို့ ပြန်လည်ထွက်ပေါ်လာသည်။`,
+      3: `<strong>3. Red Blood Cell (RBC) Cycle:</strong> Merozoites များသည် RBC များအတွင်း ဝင်ရောက်ပွားများကာ RBC များ ပေါက်ကွဲပျက်စီးချိန်တွင် ငှက်ဖျားအဖျားတက်ခြင်းနှင့် ချမ်းတုန်ခြင်း (Cyclic fever &amp; chills) ဖြစ်ပေါ်သည်။`,
+      4: `<strong>4. Gametocytes &amp; Mosquito Vector:</strong> အချို့ပိုးများသည် <strong>Gametocytes</strong> ဖြစ်လာပြီး နောက်ခြင်တစ်ကောင် ကိုက်သောအခါ ခြင်အစာအိမ်ထဲတွင် Sexual reproduction ဖြစ်၍ Sporozoites အသစ်များ ထွက်ပေါ်လာသည်။`
+    };
+    document.querySelectorAll(".mal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mal-btn").forEach(b => {
+          b.className = "mal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700";
+        });
+        btn.className = "mal-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-600 text-white";
+        document.getElementById("mal-info").innerHTML = MAL_DATA[btn.getAttribute("data-mal")];
+      });
+    });
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. Plant Disease Triangle တွင် မဖြစ်မနေ ပါဝင်ရမည့် အချက် (၃) ချက်မှာ မည်သည်နည်း။",
+        options: [
+          "Host, Pathogen, Favorable Environment",
+          "Water, Sunlight, Soil",
+          "Fungi, Bacteria, Virus"
+        ],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — Susceptible Host, Virulent Pathogen နှင့် Favorable Environment ၃ ခုလုံး ဆုံစည်းမှ ရောဂါဖြစ်ပွားသည်။"
+      },
+      {
+        q: "2. Coronary artery လုံးဝပိတ်ဆို့၍ နှလုံးကြွက်သားဆဲလ်များ သေဆုံးခြင်းကို မည်သို့ ခေါ်သနည်း။",
+        options: ["Angina", "Myocardial Infarction", "Deep Vein Thrombosis"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Myocardial Infarction (Heart Attack) သည် Coronary artery လုံးဝပိတ်ဆို့မှုကြောင့် ဖြစ်သည်။"
+      },
+      {
+        q: "3. ငှက်ဖျားခြင်လောက်လန်းများကို Biological control ဖြင့် နှိမ်နင်းရာတွင် အသုံးပြုသော ငါးမျိုးစိတ်မှာ မည်သည်နည်း။",
+        options: ["Gambusia affinis", "Plasmodium falciparum", "Lactobacillus"],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — Gambusia affinis (ငါး) နှင့် Bacillus thuringiensis (ဘက်တီးရီးယား) တို့ကို သုံးသည်။"
+      },
+      {
+        q: "4. ကမ္ဘာလုံးဆိုင်ရာ တိုက်ကြီးများကျော်လွန်၍ ကူးစက်ပျံ့နှံ့သော ရောဂါကပ်ဘေးကို မည်သို့ ခေါ်သနည်း။",
+        options: ["Endemic", "Epidemic", "Pandemic"],
+        ans: 2,
+        exp: "မှန်ကန်ပါသည် — Pandemic သည် တစ်ကမ္ဘာလုံးအတိုင်းအတာဖြင့် ကူးစက်ပျံ့နှံ့ခြင်း ဖြစ်သည်။"
+      }
+    ];
+    let score = 0;
+    const answered = new Set();
+    document.getElementById("quiz-container").innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="font-semibold text-sm text-slate-900">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${item.options.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-amber-500 transition">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="quiz-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.getAttribute("data-q"));
+        const oIdx = Number(btn.getAttribute("data-o"));
+        if (answered.has(qIdx)) return;
+        answered.add(qIdx);
+        const item = QUIZ[qIdx];
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        expEl.classList.remove("hidden");
+        if (oIdx === item.ans) {
+          score++;
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-100 border border-emerald-500 text-emerald-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+          expEl.textContent = item.exp;
+        } else {
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-rose-100 border border-rose-500 text-rose-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200";
+          expEl.textContent = "မှားယွင်းနေပါသည်။ " + item.exp;
+        }
+        document.getElementById("quiz-score").textContent = `Score: ${score} / ${QUIZ.length}`;
+      });
+    });
+
+    // Three.js 3D Lab
+    let scene, camera, renderer, activeGroup;
+    let autoSpin = true;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    const MODEL_DESCS = {
+      artery: `<strong class="text-amber-900">Artery Atherosclerosis (4.2.1):</strong> သွေးလွှတ်ကြောအတွင်းနံရံ၌ အဝါရောင် အဆီခဲ (Atheroma plaque) စုပုံလာခြင်းကြောင့် သွေးကြောအပေါက် (Lumen) ကျဉ်းမြောင်းသွားပြီး သွေးစီးဆင်းမှု အဟန့်အတား ဖြစ်စေပုံ။`,
+      triangle: `<strong class="text-emerald-900">Plant Disease Triangle (4.1.1):</strong> Host, Pathogen နှင့် Environment တို့ ၃ ဘက်စလုံး ဆုံစည်းနေသည့် 3D Pyramid ပုံစံ။ တစ်ဘက်ပြိုကွဲလျှင် ရောဂါမဖြစ်နိုင်ပါ။`,
+      rbc: `<strong class="text-rose-900">Malaria Infected Red Blood Cell (4.2.2):</strong> <em>Plasmodium</em> ငှက်ဖျားပိုး (အစိမ်းရောင် Ring/Merozoites) များ ဝင်ရောက်ပွားများနေသော သွေးနီဥဆဲလ်ပုံစံငယ်။`
+    };
+
+    function initThree() {
+      const container = document.getElementById("three-viewport");
+      if (!window.THREE) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+        return;
+      }
+      try {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020617);
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 320;
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 1.0, 8.2);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const d1 = new THREE.DirectionalLight(0xfbbf24, 1.0);
+        d1.position.set(5, 8, 6);
+        scene.add(d1);
+        const d2 = new THREE.DirectionalLight(0xf43f5e, 0.75);
+        d2.position.set(-6, -4, -4);
+        scene.add(d2);
+
+        buildArteryModel();
+
+        renderer.domElement.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging || !activeGroup) return;
+          activeGroup.rotation.y += (e.clientX - prevMouse.x) * 0.01;
+          activeGroup.rotation.x += (e.clientY - prevMouse.y) * 0.01;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          const nh = container.clientHeight;
+          if (nw > 0 && nh > 0) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        });
+
+        animate();
+      } catch (e) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+      }
+    }
+
+    function resetGroup() {
+      if (activeGroup) scene.remove(activeGroup);
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+    }
+
+    function buildArteryModel() {
+      resetGroup();
+      const wall = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.7, 1.7, 4.2, 28, 1, true),
+        new THREE.MeshPhongMaterial({ color: 0xe11d48, transparent: true, opacity: 0.4, side: THREE.DoubleSide })
+      );
+      wall.rotation.z = Math.PI / 2;
+
+      // Yellow Atheroma Plaque
+      const plaque = new THREE.Mesh(
+        new THREE.SphereGeometry(1.0, 20, 20),
+        new THREE.MeshPhongMaterial({ color: 0xfacc15 })
+      );
+      plaque.scale.set(1.6, 0.85, 1.1);
+      plaque.position.set(0, -0.75, 0);
+
+      // RBCs squeezing past
+      [[-1.6, 0.2, 0.2], [-0.4, 0.55, -0.1], [0.5, 0.45, 0.3], [1.5, 0.1, -0.2]].forEach(p => {
+        const rbc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.32, 0.12, 16),
+          new THREE.MeshPhongMaterial({ color: 0xdc2626 })
+        );
+        rbc.position.set(p[0], p[1], p[2]);
+        rbc.rotation.x = 0.6;
+        activeGroup.add(rbc);
+      });
+
+      activeGroup.add(wall, plaque);
+    }
+
+    function buildTriangleModel() {
+      resetGroup();
+      const pyr = new THREE.Mesh(
+        new THREE.ConeGeometry(2.3, 3.2, 3),
+        new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.72 })
+      );
+      const wire = new THREE.Mesh(
+        new THREE.ConeGeometry(2.34, 3.24, 3),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24, wireframe: true })
+      );
+      activeGroup.add(pyr, wire);
+    }
+
+    function buildRBCModel() {
+      resetGroup();
+      const rbc = new THREE.Mesh(
+        new THREE.TorusGeometry(1.4, 0.65, 20, 36),
+        new THREE.MeshPhongMaterial({ color: 0xe11d48, transparent: true, opacity: 0.55 })
+      );
+      rbc.rotation.x = Math.PI / 2;
+      const center = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.2, 1.2, 0.45, 24),
+        new THREE.MeshPhongMaterial({ color: 0xbe123c, transparent: true, opacity: 0.5 })
+      );
+
+      // Parasites inside
+      [[0.4, 0.1, 0.3], [-0.5, 0.1, -0.2], [0.1, 0.1, -0.5]].forEach(p => {
+        const para = new THREE.Mesh(
+          new THREE.TorusGeometry(0.24, 0.08, 12, 20),
+          new THREE.MeshPhongMaterial({ color: 0x34d399 })
+        );
+        para.position.set(p[0], p[1], p[2]);
+        para.rotation.x = Math.PI / 2;
+        activeGroup.add(para);
+      });
+
+      activeGroup.add(rbc, center);
+      activeGroup.rotation.x = 0.45;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && !isDragging && activeGroup) activeGroup.rotation.y += 0.006;
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    document.querySelectorAll(".model-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-model");
+        document.querySelectorAll(".model-btn").forEach(b => {
+          b.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        });
+        btn.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white shadow-sm transition";
+        document.getElementById("model-description").innerHTML = MODEL_DESCS[m];
+        if (!scene) return;
+        if (m === "artery") buildArteryModel();
+        else if (m === "triangle") buildTriangleModel();
+        else buildRBCModel();
+      });
+    });
+
+    document.getElementById("toggle-spin").addEventListener("click", () => { autoSpin = !autoSpin; });
+
+    if (window.lucide) lucide.createIcons();
+    initThree();
+  </script>
+</body>
+</html>
