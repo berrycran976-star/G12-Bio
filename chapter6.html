@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6: Biodiversity and Conservation — Conceptual Note Article</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f3f9f6;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+    .concept-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border-left: 4px solid #059669;
+    }
+    #three-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0.75rem;
+    }
+    .bio-node { cursor: pointer; transition: all 0.2s ease; }
+    .bio-node:hover rect, .bio-node.active rect {
+      stroke-width: 2.5;
+      filter: drop-shadow(0 4px 8px rgba(5, 150, 105, 0.24));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="bg-slate-900/95 backdrop-blur text-white border-b border-emerald-500/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+          <i data-lucide="trees" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Chapter 6 • Conceptual Note</div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Biodiversity and Conservation (ဇီဝမျိုးစုံမျိုးကွဲနှင့် ထိန်းသိမ်းရေး)</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+        <a href="#sec-3d" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold transition">3D Lab</a>
+        <a href="#sec-bio" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">6.1–6.2 Myanmar</a>
+        <a href="#sec-threats" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">6.3 Threats</a>
+        <a href="#sec-cons" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">6.4 Conservation</a>
+        <a href="#sec-quiz" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Summary -->
+    <section class="article-card rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white border-0">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          Ecosystems, Myanmar Flora/Fauna &amp; Conservation
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          ဇီဝမျိုးစုံမျိုးကွဲ (၃) ဆင့်၊ မြန်မာနိုင်ငံ၏ သစ်တောများနှင့် In Situ / Ex Situ ထိန်းသိမ်းရေး
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          ကမ္ဘာမြေပေါ်ရှိ သက်ရှိမျိုးစုံကို <strong class="text-emerald-300">Ecosystem, Species နှင့် Genetic Diversity</strong> ဟူ၍ အဆင့် (၃) ဆင့်ဖြင့် လေ့လာကြသည်။ ဤဆောင်းပါးတွင် မြန်မာနိုင်ငံ၏ <strong class="text-emerald-300">သစ်တော (၇) မျိုး (43% ဖုံးလွှမ်းမှု) နှင့် IUCN မျိုးသုဉ်းလုနီးပါး မျိုးစိတ်များ</strong>၊ ခြိမ်းခြောက်မှုများ (<strong class="text-amber-300">IAS, Overexploitation, Climate Change, CITES</strong>) နှင့် <strong class="text-sky-300">In Situ (42 Protected Areas) / Ex Situ</strong> ထိန်းသိမ်းရေးနည်းလမ်းများကို 3D နှင့် Diagram များဖြင့် ရှင်းလင်းထားပါသည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Lab -->
+    <section id="sec-3d" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+            Interactive 3D Lab
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">
+            Forest Canopy, Habitat Corridor နှင့် Ex Situ Seed Bank 3D ပုံစံငယ်များ
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-model="forest" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition">
+            1. Forest Ecosystem
+          </button>
+          <button type="button" data-model="corridor" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2. Wildlife Corridor
+          </button>
+          <button type="button" data-model="seedbank" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            3. Ex Situ Seed Bank
+          </button>
+          <button type="button" id="toggle-spin" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="Auto-rotate toggle">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="three-viewport" class="relative w-full h-72 sm:h-80 bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+        <div id="three-fallback" class="hidden absolute inset-0 flex items-center justify-center text-slate-300 text-sm p-4 text-center">
+          3D WebGL Preview (Drag to rotate)
+        </div>
+        <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-[11px] text-emerald-300 border border-slate-700 pointer-events-none">
+          Mouse / Touch ဖြင့် ဖိဆွဲ၍ 360° လှည့်ကြည့်နိုင်သည်
+        </div>
+      </div>
+
+      <div id="model-description" class="concept-box rounded-xl p-4 text-sm text-slate-700">
+        <strong class="text-emerald-900">Forest Ecosystem Diversity (6.1–6.2):</strong> သစ်တောအလွှာအသီးသီး (Canopy, Understory, Forest floor) နှင့် ရေအရင်းအမြစ်များတွင် မျိုးစိတ်အမျိုးမျိုး အတူယှဉ်တွဲ ရှင်သန်နေထိုင်ကြပုံ။
+      </div>
+    </section>
+
+    <!-- Section 6.1 & 6.2: Biodiversity & Myanmar -->
+    <section id="sec-bio" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shrink-0">6.1</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Biodiversity Levels &amp; Myanmar's Biodiversity (6.1–6.2)</h2>
+          <p class="text-sm text-slate-600">Ecosystem / Species / Genetic Diversity, Bioremediation နှင့် မြန်မာ့သစ်တော (၇) မျိုး</p>
+        </div>
+      </div>
+
+      <!-- 3 Levels Interactive SVG -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-emerald-900">6.1 ဇီဝမျိုးစုံမျိုးကွဲ အဆင့် (၃) ဆင့် (နှိပ်၍ ကြည့်ပါ)</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <svg viewBox="0 0 420 120" class="w-full h-auto" role="img" aria-label="3 Levels of Biodiversity">
+              <g class="bio-node active" data-level="eco">
+                <rect x="12" y="18" width="122" height="80" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+                <text x="73" y="48" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">Ecosystem</text>
+                <text x="73" y="64" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">Diversity</text>
+                <text x="73" y="82" font-size="8.5" fill="#047857" text-anchor="middle">Habitats &amp; Processes</text>
+              </g>
+              <g class="bio-node" data-level="sp">
+                <rect x="149" y="18" width="122" height="80" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+                <text x="210" y="48" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">Species</text>
+                <text x="210" y="64" font-size="11" font-weight="700" fill="#115e59" text-anchor="middle">Diversity</text>
+                <text x="210" y="82" font-size="8.5" fill="#0f766e" text-anchor="middle">Richness &amp; Evenness</text>
+              </g>
+              <g class="bio-node" data-level="gen">
+                <rect x="286" y="18" width="122" height="80" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+                <text x="347" y="48" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Genetic</text>
+                <text x="347" y="64" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Diversity</text>
+                <text x="347" y="82" font-size="8.5" fill="#1d4ed8" text-anchor="middle">Genes within Species</text>
+              </g>
+            </svg>
+          </div>
+          <div id="level-info" class="lg:col-span-5 concept-box rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-emerald-900">Ecosystem Diversity:</strong> သစ်တောများ၊ စိမ့်မြေတောများ၊ သန္တာကျောက်တန်းများနှင့် ဒီရေတောများကဲ့သို့ မတူညီသော ဂေဟစနစ်အမျိုးမျိုး ပါဝင်သည်။
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-slate-700">
+          <strong>Bioremediation &amp; Phytoremediation:</strong> ညစ်ညမ်းနေသော မြေဆီလွှာနှင့် ရေထုထဲမှ အဆိပ်အတောက်များကို ဘက်တီးရီးယား/မှိုများသုံး၍ ချေဖျက်ခြင်းကို <strong>Bioremediation</strong> ဟုခေါ်ပြီး၊ အပင်များသုံး၍ Heavy metals များကို စုပ်ယူသန့်စင်ခြင်းကို <strong>Phytoremediation</strong> ဟု ခေါ်သည်။
+        </div>
+      </article>
+
+      <!-- Myanmar 7 Forest Types & IUCN Red Data -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-emerald-900">6.2 Biodiversity in Myanmar (သစ်တော ၇ မျိုးနှင့် မျိုးသုဉ်းလုနီးပါး မျိုးစိတ်များ)</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">~43% Forest Cover</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs text-center">
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">1. Tidal / Mangrove</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">2. Beach &amp; Dune</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">3. Swamp Forest</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">4. Evergreen Forest</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">5. Mixed Deciduous</div>
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 font-semibold text-amber-900">6. Dry Forest</div>
+          <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 font-semibold text-sky-900">7. Hill &amp; Temperate</div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700">
+          <strong>IUCN Red Data Book</strong> စာရင်းဝင် မြန်မာနိုင်ငံရှိ မျိုးသုဉ်းလုနီးပါး မျိုးစိတ်များတွင် အပင်များ (သစ်ခွမျိုးစိတ်များ၊ ကညင်၊ တမလန်း) နှင့် ကျောရိုးရှိသတ္တဝါများ (ဧရာဝတီလင်းပိုင် <em>Orcaella brevirostris</em>, ရွှေသမင် Eld's deer, ကြယ်လိပ် Burmese star tortoise, ကျား၊ ဆင်၊ သင်းခွေချပ် Sunda pangolin) တို့ ပါဝင်သည်။
+        </p>
+      </article>
+    </section>
+
+    <!-- Section 6.3: Threats to Biodiversity -->
+    <section id="sec-threats" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center text-sm shrink-0">6.3</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Threats to Biodiversity (ဇီဝမျိုးစုံမျိုးကွဲအပေါ် ခြိမ်းခြောက်မှုများ)</h2>
+          <p class="text-sm text-slate-600">Habitat Loss, IAS, Genetic Pollution, Overexploitation, Climate Change &amp; Wildlife Trade</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+          <h3 class="font-bold text-rose-900 mb-1">1. Habitat Destruction</h3>
+          <p class="text-slate-700">သစ်တောပြုန်းတီးခြင်း၊ စိုက်ပျိုးမြေချဲ့ထွင်ခြင်းနှင့် မြို့ပြတည်ဆောက်ခြင်းကြောင့် နေရင်းဒေသများ ပျက်စီး/အစိတ်စိတ်အမြွှာမြွှာ ကွဲထွက်ခြင်း (Fragmentation)။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+          <h3 class="font-bold text-amber-900 mb-1">2. Invasive Alien Species (IAS)</h3>
+          <p class="text-slate-700">ပြင်ပမှ ရောက်ရှိလာသော မျိုးစိတ်သစ်များ (ဥပမာ — ဗေဒါ Water hyacinth) က ဒေသရင်းမျိုးစိတ်များကို ဖိနှိပ်ဖျက်ဆီးခြင်း။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200">
+          <h3 class="font-bold text-purple-900 mb-1">3. Genetic Pollution</h3>
+          <p class="text-slate-700">မွေးမြူရေး/GMO မျိုးစိတ်များနှင့် သဘာဝမျိုးရင်းများ ထိန်းချုပ်မှုမရှိဘဲ မျိုးစပ်မိရာမှ မူရင်းမျိုးဗီဇ ပျက်စီးရောနှောသွားခြင်း။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-200">
+          <h3 class="font-bold text-orange-900 mb-1">4. Overexploitation &amp; Bushmeat</h3>
+          <p class="text-slate-700">အလွန်အကျွံ ငါးဖမ်းခြင်း၊ သစ်ခုတ်ခြင်းနှင့် တောရိုင်းတိရစ္ဆာန်အသား (Bushmeat) စားသုံးမှုကြောင့် <strong>Ebola</strong> ကဲ့သို့ ရောဂါများ ကူးစက်ခြင်း။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+          <h3 class="font-bold text-sky-900 mb-1">5. Climate Change &amp; Zoonotic Diseases</h3>
+          <p class="text-slate-700">ကမ္ဘာကြီးပူနွေးလာမှုနှင့် လူဦးရေတိုးပွားမှုကြောင့် တိရစ္ဆာန်မှ လူသို့ ကူးစက်သော <strong>Zoonotic diseases</strong> များ မြင့်တက်လာခြင်း။</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 border border-slate-300">
+          <h3 class="font-bold text-slate-900 mb-1">6. Wildlife Trade &amp; Laws</h3>
+          <p class="text-slate-700">သင်းခွေချပ် (Pangolins)၊ ဆင်စွယ်စသည့် တရားမဝင် ရောင်းဝယ်မှုကို <strong>CITES</strong> နှင့် <strong>မြန်မာ့ ၂၀၁၈ ဇီဝမျိုးစုံမျိုးကွဲ ဥပဒေ</strong> ဖြင့် တားဆီးထားသည်။</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6.4: Conservation -->
+    <section id="sec-cons" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold flex items-center justify-center text-sm shrink-0">6.4</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Conservation Strategies (ထိန်းသိမ်းစောင့်ရှောက်ရေး)</h2>
+          <p class="text-sm text-slate-600">Reasons for Conservation &amp; In Situ vs Ex Situ Methods</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <strong class="text-emerald-900">Narrowly Utilitarian:</strong> အစားအစာ၊ ဆေးဝါး၊ သစ်နှင့် အမျှင်များ တိုက်ရိုက်စီးပွားရေးအကျိုးအတွက် ထိန်းသိမ်းခြင်း။
+        </div>
+        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+          <strong class="text-teal-900">Broadly Utilitarian:</strong> အောက်ဆီဂျင်ထုတ်လုပ်မှု၊ ဝတ်မှုန်ကူးမှုနှင့် ရာသီဥတုထိန်းညှိမှု (Ecosystem services) အတွက် ထိန်းသိမ်းခြင်း။
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+          <strong class="text-sky-900">Ethical Utilitarian:</strong> သက်ရှိတိုင်းတွင် ရှင်သန်ခွင့်ရှိသည်ဟူသော ကိုယ်ကျင့်တရားအရ ထိန်းသိမ်းခြင်း။
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-emerald-900">In Situ Conservation (မူရင်းသဘာဝနေရာတွင် ထိန်းသိမ်းခြင်း)</h3>
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">42 Protected Areas</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            သက်ရှိများကို ၎င်းတို့၏ မူရင်းသဘာဝဂေဟစနစ်အတွင်းမှာပင် National Parks နှင့် Wildlife Sanctuaries များသတ်မှတ်၍ ထိန်းသိမ်းခြင်းဖြစ်သည်။ မြန်မာနိုင်ငံတွင် <strong>Protected Areas ၄၂ ခု</strong> (ဥပမာ — အလောင်းတော်ကဿပ၊ ခါကာဘိုရာဇီ၊ အင်းတော်ကြီး၊ မိန်းမလှကျွန်း) ရှိသည်။
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-300 space-y-1.5">
+          <h3 class="font-bold text-sky-900">Ex Situ Conservation (မူရင်းနေရာပြင်ပတွင် ထိန်းသိမ်းခြင်း)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            မျိုးသုဉ်းရန် အန္တရာယ်ရှိသော မျိုးစိတ်များကို ဘေးကင်းရာ ပြင်ပနေရာများသို့ ရွှေ့ပြောင်းထိန်းသိမ်းခြင်း ဖြစ်သည် — <strong>Captive breeding</strong> (တိရစ္ဆာန်ဥယျာဉ်များတွင် သားဖောက်ခြင်း)၊ <strong>Seed banks</strong> (အအေးခန်း၌ မျိုးစေ့သိမ်းဆည်းခြင်း) နှင့် <strong>Botanical gardens</strong> (ရုက္ခဗေဒဥယျာဉ်များ)။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concept Check Quiz -->
+    <section id="sec-quiz" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Self-Check</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Chapter 6 Concept Quiz</h2>
+        </div>
+        <span id="quiz-score" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">Score: 0 / 4</span>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Biodiversity 3 Levels Interactive
+    const LEVEL_DATA = {
+      eco: `<strong class="text-emerald-900">Ecosystem Diversity:</strong> သစ်တောများ၊ စိမ့်မြေတောများ၊ သန္တာကျောက်တန်းများနှင့် ဒီရေတောများကဲ့သို့ မတူညီသော ဂေဟစနစ်အမျိုးမျိုး ပါဝင်သည်။`,
+      sp: `<strong class="text-teal-900">Species Diversity:</strong> နေရာဒေသတစ်ခုအတွင်း ရှိနေသော မျိုးစိတ်အရေအတွက် (Species richness) နှင့် မျိုးစိတ်တစ်ခုချင်းစီ၏ ပျံ့နှံ့မှုအချိုး (Species evenness) ကို ဖော်ပြသည်။`,
+      gen: `<strong class="text-blue-900">Genetic Diversity:</strong> မျိုးစိတ်တစ်ခုတည်းအတွင်းရှိ မျိုးရိုးဗီဇ (Genes) ကွဲပြားခြားနားမှုဖြစ်ပြီး ရောဂါဒဏ်နှင့် ရာသီဥတုပြောင်းလဲမှုကို ခံနိုင်ရည်ရှိစေရန် အရေးပါသည်။`
+    };
+    document.querySelectorAll(".bio-node").forEach(node => {
+      node.addEventListener("click", () => {
+        document.querySelectorAll(".bio-node").forEach(n => n.classList.remove("active"));
+        node.classList.add("active");
+        document.getElementById("level-info").innerHTML = LEVEL_DATA[node.getAttribute("data-level")];
+      });
+    });
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. ညစ်ညမ်းသော မြေဆီလွှာမှ Heavy metals များကို အပင်များအသုံးပြု၍ စုပ်ယူသန့်စင်ခြင်းကို မည်သို့ ခေါ်သနည်း။",
+        options: ["Bioremediation", "Phytoremediation", "Genetic pollution"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — အပင်များ (Phyto) ကို အသုံးပြု၍ ညစ်ညမ်းမှုသန့်စင်ခြင်းကို Phytoremediation ဟု ခေါ်သည်။"
+      },
+      {
+        q: "2. မြန်မာနိုင်ငံတွင် သစ်တောဖုံးလွှမ်းမှု ရာခိုင်နှုန်းနှင့် In Situ Protected Areas အရေအတွက် မည်မျှရှိသနည်း။",
+        options: ["~43% နှင့် 42 Protected Areas", "~15% နှင့် 10 Protected Areas", "~80% နှင့် 100 Protected Areas"],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — မြန်မာနိုင်ငံတွင် သစ်တောဖုံးလွှမ်းမှု ~43% ခန့်နှင့် Protected Areas 42 ခု ရှိသည်။"
+      },
+      {
+        q: "3. Seed bank နှင့် Captive breeding (Zoos) တို့သည် မည်သည့် ထိန်းသိမ်းရေးနည်းလမ်းတွင် ပါဝင်သနည်း။",
+        options: ["In Situ Conservation", "Ex Situ Conservation", "Overexploitation"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — မူရင်းသဘာဝနေရာပြင်ပတွင် ထိန်းသိမ်းခြင်းဖြစ်၍ Ex Situ Conservation ဖြစ်သည်။"
+      },
+      {
+        q: "4. တောရိုင်းတိရစ္ဆာန်များ (ဥပမာ- Pangolins) တရားမဝင် ကုန်သွယ်မှုကို ထိန်းချုပ်သော နိုင်ငံတကာ သဘောတူညီချက်မှာ မည်သည်နည်း။",
+        options: ["CITES", "IUCN Red Data Book", "Invasive Alien Species"],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — CITES သည် မျိုးသုဉ်းလုနီးပါး တောရိုင်းတိရစ္ဆာန်နှင့် အပင်များ နိုင်ငံတကာကုန်သွယ်မှုကို ထိန်းချုပ်သော သဘောတူညီချက် ဖြစ်သည်။"
+      }
+    ];
+    let score = 0;
+    const answered = new Set();
+    document.getElementById("quiz-container").innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="font-semibold text-sm text-slate-900">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${item.options.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-emerald-500 transition">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="quiz-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.getAttribute("data-q"));
+        const oIdx = Number(btn.getAttribute("data-o"));
+        if (answered.has(qIdx)) return;
+        answered.add(qIdx);
+        const item = QUIZ[qIdx];
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        expEl.classList.remove("hidden");
+        if (oIdx === item.ans) {
+          score++;
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-100 border border-emerald-500 text-emerald-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+          expEl.textContent = item.exp;
+        } else {
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-rose-100 border border-rose-500 text-rose-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200";
+          expEl.textContent = "မှားယွင်းနေပါသည်။ " + item.exp;
+        }
+        document.getElementById("quiz-score").textContent = `Score: ${score} / ${QUIZ.length}`;
+      });
+    });
+
+    // Three.js 3D Lab
+    let scene, camera, renderer, activeGroup;
+    let autoSpin = true;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    const MODEL_DESCS = {
+      forest: `<strong class="text-emerald-900">Forest Ecosystem Diversity (6.1–6.2):</strong> သစ်တောအလွှာအသီးသီး (Canopy, Understory, Forest floor) နှင့် ရေအရင်းအမြစ်များတွင် မျိုးစိတ်အမျိုးမျိုး အတူယှဉ်တွဲ ရှင်သန်နေထိုင်ကြပုံ။`,
+      corridor: `<strong class="text-teal-900">Habitat Fragmentation &amp; Wildlife Corridor (6.3–6.4):</strong> လမ်းမကြီး/မြို့ပြကြောင့် ကွဲထွက်နေသော သစ်တော (၂) ခုကို Wildlife Corridor တံတားဖြင့် ပြန်လည်ဆက်သွယ်ပေးခြင်းဖြင့် မျိုးဗီဇဖလှယ်မှု (Genetic diversity) ကို ထိန်းသိမ်းပေးပုံ။`,
+      seedbank: `<strong class="text-sky-900">Ex Situ Seed Bank Vault (6.4):</strong> မျိုးသုဉ်းလုနီးပါး အပင်မျိုးစေ့များကို အအေးခန်း Cryopreservation တိုင်ကီများအတွင်း နှစ်ရှည်သိမ်းဆည်းထားပုံ။`
+    };
+
+    function initThree() {
+      const container = document.getElementById("three-viewport");
+      if (!window.THREE) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+        return;
+      }
+      try {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020617);
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 320;
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 2.0, 8.5);
+        camera.lookAt(0, 0, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const d1 = new THREE.DirectionalLight(0x34d399, 1.0);
+        d1.position.set(5, 8, 6);
+        scene.add(d1);
+        const d2 = new THREE.DirectionalLight(0x38bdf8, 0.65);
+        d2.position.set(-6, -4, -4);
+        scene.add(d2);
+
+        buildForestModel();
+
+        renderer.domElement.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging || !activeGroup) return;
+          activeGroup.rotation.y += (e.clientX - prevMouse.x) * 0.01;
+          activeGroup.rotation.x += (e.clientY - prevMouse.y) * 0.01;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          const nh = container.clientHeight;
+          if (nw > 0 && nh > 0) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        });
+
+        animate();
+      } catch (e) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+      }
+    }
+
+    function resetGroup() {
+      if (activeGroup) scene.remove(activeGroup);
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+    }
+
+    function addTree(x, z, h, color) {
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.14, h * 0.6, 10),
+        new THREE.MeshPhongMaterial({ color: 0x78350f })
+      );
+      trunk.position.set(x, -1.0 + h * 0.3, z);
+      const crown = new THREE.Mesh(
+        new THREE.ConeGeometry(h * 0.45, h * 0.9, 12),
+        new THREE.MeshPhongMaterial({ color })
+      );
+      crown.position.set(x, -1.0 + h * 0.75, z);
+      activeGroup.add(trunk, crown);
+    }
+
+    function buildForestModel() {
+      resetGroup();
+      const ground = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 0.35, 3.8),
+        new THREE.MeshPhongMaterial({ color: 0x065f46 })
+      );
+      ground.position.set(0, -1.15, 0);
+      const river = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 0.37, 0.9),
+        new THREE.MeshPhongMaterial({ color: 0x0284c7 })
+      );
+      river.position.set(0, -1.14, 0.8);
+      activeGroup.add(ground, river);
+
+      addTree(-1.8, -0.8, 2.2, 0x10b981);
+      addTree(-0.5, -1.0, 2.7, 0x059669);
+      addTree(0.9, -0.6, 2.0, 0x22c55e);
+      addTree(1.9, -1.1, 2.5, 0x16a34a);
+      addTree(-1.2, 1.4, 1.5, 0x34d399);
+      addTree(1.3, 1.4, 1.7, 0x10b981);
+    }
+
+    function buildCorridorModel() {
+      resetGroup();
+      // Left & Right forest patches separated by road
+      const leftPatch = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 3.4), new THREE.MeshPhongMaterial({ color: 0x065f46 }));
+      leftPatch.position.set(-1.9, -1.0, 0);
+      const rightPatch = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 3.4), new THREE.MeshPhongMaterial({ color: 0x065f46 }));
+      rightPatch.position.set(1.9, -1.0, 0);
+      const road = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 3.4), new THREE.MeshPhongMaterial({ color: 0x334155 }));
+      road.position.set(0, -1.1, 0);
+      // Green Wildlife Corridor Bridge
+      const bridge = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.25, 1.1), new THREE.MeshPhongMaterial({ color: 0x22c55e }));
+      bridge.position.set(0, -0.25, 0);
+      activeGroup.add(leftPatch, rightPatch, road, bridge);
+
+      addTree(-2.1, -0.6, 1.8, 0x10b981);
+      addTree(-1.6, 0.8, 1.6, 0x22c55e);
+      addTree(2.0, -0.5, 1.9, 0x10b981);
+      addTree(1.6, 0.9, 1.5, 0x22c55e);
+    }
+
+    function buildSeedBankModel() {
+      resetGroup();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.3, 2.6), new THREE.MeshPhongMaterial({ color: 0x1e293b }));
+      base.position.set(0, -1.2, 0);
+      activeGroup.add(base);
+
+      [-1.4, 0, 1.4].forEach(x => {
+        const tank = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.55, 0.55, 2.2, 20),
+          new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 })
+        );
+        tank.position.set(x, 0, 0);
+        const seed = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 14, 14),
+          new THREE.MeshPhongMaterial({ color: 0xfacc15 })
+        );
+        seed.scale.set(0.8, 1.3, 0.8);
+        seed.position.set(x, 0, 0);
+        activeGroup.add(tank, seed);
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && !isDragging && activeGroup) activeGroup.rotation.y += 0.006;
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    document.querySelectorAll(".model-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-model");
+        document.querySelectorAll(".model-btn").forEach(b => {
+          b.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        });
+        btn.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition";
+        document.getElementById("model-description").innerHTML = MODEL_DESCS[m];
+        if (!scene) return;
+        if (m === "forest") buildForestModel();
+        else if (m === "corridor") buildCorridorModel();
+        else buildSeedBankModel();
+      });
+    });
+
+    document.getElementById("toggle-spin").addEventListener("click", () => { autoSpin = !autoSpin; });
+
+    if (window.lucide) lucide.createIcons();
+    initThree();
+  </script>
+</body>
+</html>
