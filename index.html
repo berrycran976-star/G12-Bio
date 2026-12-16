@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 Biology — Conceptual Notes </title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f3f6f8;
+      color: #0f172a;
+    }
+    .chapter-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .chapter-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white border-b border-emerald-500/30 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+          <i data-lucide="dna" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+            Grade 12 Biology — Conceptual Notes Index
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300">
+            အခန်း (၁) မှ (၆) အထိ 3D ပုံစံငယ်များ၊ Interactive Diagrams နှင့် Concept Quizzes လေ့လာရန် Portal
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs flex items-center gap-2">
+          <span class="text-slate-300">လေ့လာပြီးစီးမှု:</span>
+          <span id="progress-text" class="font-bold text-emerald-400">0 / 6 Chapters</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Chapters 1 – 6
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
+
+    <!-- Hero Banner -->
+    <section class="rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            Grade 12 Biology • Study Portal
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold">
+            အခန်းအလိုက် Preview ကြည့်ရှုပြီး အသေးစိတ် ဝင်ရောက်လေ့လာပါ
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            အခန်းကတ်တစ်ခုချင်းစီရှိ <strong class="text-white">Preview</strong> ခလုတ်ဖြင့် ခေါင်းစဉ်ခွဲများနှင့် 3D/Diagram စာရင်းကို အမြန်ကြည့်နိုင်ပြီး <strong class="text-emerald-300">အသေးစိတ်လေ့လာရန်</strong> ခလုတ်ဖြင့် သက်ဆိုင်ရာ <code class="text-emerald-200 bg-white/10 px-1.5 py-0.5 rounded"> </code> ဖိုင်များသို့ တိုက်ရိုက်ချိတ်ဆက် ဖွင့်လှစ်နိုင်ပါသည်။
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center shrink-0">
+          <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-xl font-bold text-emerald-400">6</div>
+            <div class="text-[11px] text-slate-300">Chapters</div>
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-xl font-bold text-sky-400">18</div>
+            <div class="text-[11px] text-slate-300">3D Models</div>
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+            <div class="text-xl font-bold text-amber-400">25+</div>
+            <div class="text-[11px] text-slate-300">Diagrams &amp; Quiz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-md">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="အခန်း သို့မဟုတ် ခေါင်းစဉ် ရှာရန် (ဥပမာ- DNA, Heart, Malaria, Auxin)..."
+          class="pl-10 pr-4 py-2.5 w-full text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-sm"
+        />
+      </div>
+
+      <div class="flex gap-1.5 flex-wrap">
+        <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">အားလုံး (6)</button>
+        <button type="button" data-filter="intro" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Ch 1–2 (Intro &amp; Molecular)</button>
+        <button type="button" data-filter="phys" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Ch 3–5 (Physiology &amp; Health)</button>
+        <button type="button" data-filter="eco" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Ch 6 (Biodiversity)</button>
+      </div>
+    </section>
+
+    <!-- Chapter Cards Grid -->
+    <section id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Grade 12 Biology — Conceptual Notes Portal</span>
+      <span>© Created by Cranberry/Version 1.0.0</span>
+    </div>
+  </footer>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-start justify-between gap-4">
+        <div>
+          <span id="prev-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500 text-slate-950">Chapter 1</span>
+          <h3 id="prev-title" class="text-lg font-bold mt-1.5"></h3>
+          <p id="prev-subtitle" class="text-sm text-emerald-300"></p>
+        </div>
+        <button type="button" id="close-preview" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
+        <p id="prev-summary" class="text-slate-700 leading-relaxed"></p>
+
+        <div>
+          <h4 class="font-bold text-slate-800 mb-2 text-xs uppercase tracking-wider">အဓိက ခေါင်းစဉ်ခွဲများ</h4>
+          <ul id="prev-topics" class="space-y-1.5 text-xs text-slate-700"></ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div class="font-bold text-emerald-900 text-xs mb-1.5">3D Models (3)</div>
+            <ul id="prev-3d" class="text-xs text-slate-700 space-y-1 list-disc list-inside"></ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200">
+            <div class="font-bold text-sky-900 text-xs mb-1.5">Interactive Diagrams &amp; Quiz</div>
+            <ul id="prev-diag" class="text-xs text-slate-700 space-y-1 list-disc list-inside"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+        <button type="button" id="close-preview-2" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">ပိတ်မည်</button>
+        <a id="prev-study-link" href="chapter1.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>အသေးစိတ်လေ့လာရန်</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: 1,
+        file: "chapter1.html",
+        cat: "intro",
+        titleEn: "Introduction to Biology",
+        titleMm: "ဇီဝဗေဒ မိတ်ဆက်",
+        summary: "ဇီဝဗေဒ၏ အဓိက Theme (၅) ခု (Organization, DNA, Energy Flow, Feedback, Evolution) နှင့် စိုက်ပျိုးရေး၊ မွေးမြူရေး၊ အစားအသောက်၊ ဆေးဝါးနှင့် အဝတ်အထည်/အိမ်ရာ အသုံးချမှုများ။",
+        topics: [
+          "1.1 Themes of Biology (5 Core Themes & 3 Domains / 6 Kingdoms)",
+          "1.2.1 Agriculture, 8 Branches of Horticulture & Hydroponic Culture",
+          "1.2.2–1.2.3 Aquaculture (Pisciculture/Mariculture), Livestock & Fermentation",
+          "1.2.4–1.2.5 Pharmacognosy, Zootherapy, Fibers & Timber"
+        ],
+        models3d: ["Prokaryote vs Eukaryote Cell", "Hydroponic Greenhouse System", "Ecological Energy Pyramid"],
+        diagrams: ["Biological Hierarchy", "Gene Expression & Energy Flow", "Negative vs Positive Feedback", "3 Domains Tree"]
+      },
+      {
+        id: 2,
+        file: "chapter2.html",
+        cat: "intro",
+        titleEn: "Molecular Biology",
+        titleMm: "မော်လီကျူး ဇီဝဗေဒ",
+        summary: "DNA နှင့် RNA တည်ဆောက်ပုံ၊ Semiconservative DNA Replication နှင့် Enzymes များ၊ 64 Genetic Codons၊ Protein Synthesis (Transcription & Translation) နှင့် GMO / Golden Rice။",
+        topics: [
+          "2.1 DNA & RNA Structure, Meselson-Stahl & Replication Enzymes",
+          "2.2 The Genetic Code (64 Codons, AUG Start, UAA/UAG/UGA Stop)",
+          "2.3 Transcription, Eukaryotic mRNA Splicing & Ribosome Translation",
+          "2.4 Recombinant DNA, Agrobacterium, Golden Rice & Xenotransplantation"
+        ],
+        models3d: ["DNA Double Helix", "DNA Replication Fork", "Ribosome A/P/E Translation"],
+        diagrams: ["Replication Fork & Enzyme Explorer", "Interactive Codon Lookup", "mRNA Processing (5' Cap, Splicing, Poly-A)"]
+      },
+      {
+        id: 3,
+        file: "chapter3.html",
+        cat: "phys",
+        titleEn: "Transport System in Organisms",
+        titleMm: "သက်ရှိများ၏ သယ်ယူပို့ဆောင်ရေးစနစ်",
+        summary: "အပင်များ၏ Xylem/Phloem, Apoplastic/Symplastic & Translocation နှင့် သတ္တဝါ/လူသားတို့၏ နှလုံး၊ Cardiac Cycle (0.8s)၊ ECG (P-QRS-T)၊ Blood Clotting နှင့် Lymphatic System။",
+        topics: [
+          "3.1–3.4 Xylem/Phloem, Casparian Strip, Transpiration & Pressure Flow",
+          "3.5–3.6 Open/Closed, Single/Double Circulation, Heart & Vessels",
+          "3.7 Blood Components, Clotting Cascade, Cardiac Cycle & ECG",
+          "3.8 Lymphatic System, Tissue Fluid, Lacteals & Thoracic Duct"
+        ],
+        models3d: ["4-Chambered Human Heart", "Root & Casparian Strip", "Xylem & Phloem Bundle"],
+        diagrams: ["Apoplastic vs Symplastic SVG", "Interactive ECG (P-QRS-T) & SAN→Purkyne", "Blood Clotting Cascade"]
+      },
+      {
+        id: 4,
+        file: "chapter4.html",
+        cat: "phys",
+        titleEn: "Diseases in Plants and Animals",
+        titleMm: "အပင်နှင့် သတ္တဝါ ရောဂါများ",
+        summary: "အပင်ရောဂါ Disease Triangle, Signs vs Symptoms နှင့် Pathogens များ၊ လူသားတို့၏ Cardiovascular Diseases (Atherosclerosis, MI, Stroke) နှင့် Malaria (Plasmodium Life Cycle)။",
+        topics: [
+          "4.1 Plant Disease Triangle, Signs vs Symptoms, Pathogens & Control",
+          "4.2.1 Non-Infectious CVD (Atheroma, Angina, MI, Stroke, DVT)",
+          "4.2.2 Endemic/Epidemic/Pandemic & Malaria (Plasmodium Life Cycle)",
+          "Malaria Diagnosis (Dip Stick) & Biological Control (Gambusia, Bt)"
+        ],
+        models3d: ["Artery Atherosclerosis & Plaque", "Plant Disease Triangle Pyramid", "Malaria Infected RBC"],
+        diagrams: ["Interactive Disease Triangle", "CVD Progression Flowchart", "Plasmodium Life Cycle Explorer"]
+      },
+      {
+        id: 5,
+        file: "chapter5.html",
+        cat: "phys",
+        titleEn: "Coordination and Response",
+        titleMm: "ပေါင်းစပ်ညှိနှိုင်းမှုနှင့် တုံ့ပြန်မှု",
+        summary: "အပင်ဟော်မုန်း (၅) မျိုး၊ Seed Germination နှင့် Phytochrome၊ လူသားအာရုံကြောစနစ် (CNS/PNS/Reflex Arc/Synapses)၊ မျက်စိ (Pupil Reflex & Accommodation) နှင့် Endocrine System။",
+        topics: [
+          "5.1–5.2 Plant PGRs (Auxin, GA, Cytokinin, Ethylene, ABA) & Photoperiodism",
+          "5.3 CNS/PNS, Autonomic System, Reflex Arc, Neurones & Synapses",
+          "5.4 Human Eye, Stereoscopic Vision, Pupil Reflex & Accommodation",
+          "5.5 Steroid vs Water-Soluble Hormones & Endocrine Glands"
+        ],
+        models3d: ["Human Eye Cross-Section", "Multipolar Neurone & Myelin", "Synaptic Cleft & Receptors"],
+        diagrams: ["Phytochrome (Pr ↔ Pfr) Explorer", "Reflex Arc SVG", "Pupil Reflex & Accommodation Simulator"]
+      },
+      {
+        id: 6,
+        file: "chapter6.html",
+        cat: "eco",
+        titleEn: "Biodiversity and Conservation",
+        titleMm: "ဇီဝမျိုးစုံမျိုးကွဲနှင့် ထိန်းသိမ်းစောင့်ရှောက်ရေး",
+        summary: "Ecosystem/Species/Genetic Diversity၊ မြန်မာ့သစ်တော (၇) မျိုး (43%) နှင့် IUCN မျိုးစိတ်များ၊ ခြိမ်းခြောက်မှုများ (IAS, CITES) နှင့် In Situ (42 Protected Areas) / Ex Situ ထိန်းသိမ်းရေး။",
+        topics: [
+          "6.1 3 Levels of Biodiversity, Bioremediation & Phytoremediation",
+          "6.2 Myanmar's 7 Forest Types (43% Cover) & IUCN Endangered Species",
+          "6.3 Threats (Habitat Loss, IAS, Genetic Pollution, Climate, CITES)",
+          "6.4 Utilitarian/Ethical Reasons, In Situ (42 Areas) & Ex Situ"
+        ],
+        models3d: ["Forest Ecosystem Strata", "Habitat Wildlife Corridor", "Ex Situ Seed Bank Vault"],
+        diagrams: ["3 Levels of Biodiversity Explorer", "7 Forest Types Grid", "In Situ vs Ex Situ Matrix"]
+      }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let completedSet = new Set();
+
+    try {
+      const saved = localStorage.getItem("g12_bio_completed");
+      if (saved) completedSet = new Set(JSON.parse(saved));
+    } catch (e) {}
+
+    function saveCompleted() {
+      try {
+        localStorage.setItem("g12_bio_completed", JSON.stringify([...completedSet]));
+      } catch (e) {}
+      document.getElementById("progress-text").textContent = `${completedSet.size} / 6 Chapters`;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("chapters-grid");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = CHAPTERS.filter(ch => {
+        const matchCat = activeFilter === "all" || ch.cat === activeFilter;
+        if (!q) return matchCat;
+        const hay = (ch.titleEn + " " + ch.titleMm + " " + ch.summary + " " + ch.topics.join(" ")).toLowerCase();
+        return matchCat && hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-600">ရှာဖွေထားသော စကားလုံးနှင့် ကိုက်ညီသည့် အခန်းမတွေ့ပါ။</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ch => {
+        const done = completedSet.has(ch.id);
+        return `
+          <div class="chapter-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  Chapter ${ch.id}
+                </span>
+                <button type="button" data-done-id="${ch.id}" class="done-toggle inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${done ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  <span>${done ? 'ပြီးစီး' : 'မှတ်သားရန်'}</span>
+                </button>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${ch.titleEn}</h3>
+              <p class="text-sm font-medium text-emerald-700 mt-0.5">${ch.titleMm}</p>
+              <p class="text-xs text-slate-600 mt-2.5 leading-relaxed line-clamp-3">${ch.summary}</p>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span class="inline-flex items-center gap-1"><i data-lucide="box" class="w-3.5 h-3.5 text-emerald-600"></i> 3 3D Models</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="file-code" class="w-3.5 h-3.5 text-sky-600"></i> ${ch.file}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-preview="${ch.id}" class="btn-preview inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  <span>Preview</span>
+                </button>
+                <a href="${ch.file}" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                  <span>အသေးစိတ်လေ့လာရန်</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".btn-preview").forEach(btn => {
+        btn.addEventListener("click", () => openPreview(Number(btn.getAttribute("data-preview"))));
+      });
+      document.querySelectorAll(".done-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-done-id"));
+          if (completedSet.has(id)) completedSet.delete(id);
+          else completedSet.add(id);
+          saveCompleted();
+          renderCards();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openPreview(id) {
+      const ch = CHAPTERS.find(c => c.id === id);
+      if (!ch) return;
+      document.getElementById("prev-badge").textContent = `Chapter ${ch.id}`;
+      document.getElementById("prev-title").textContent = ch.titleEn;
+      document.getElementById("prev-subtitle").textContent = ch.titleMm;
+      document.getElementById("prev-summary").textContent = ch.summary;
+      document.getElementById("prev-topics").innerHTML = ch.topics.map(t => `<li class="p-2 rounded-lg bg-slate-50 border border-slate-200 font-medium">${t}</li>`).join("");
+      document.getElementById("prev-3d").innerHTML = ch.models3d.map(m => `<li>${m}</li>`).join("");
+      document.getElementById("prev-diag").innerHTML = ch.diagrams.map(d => `<li>${d}</li>`).join("");
+      document.getElementById("prev-study-link").setAttribute("href", ch.file);
+
+      const modal = document.getElementById("preview-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePreview() {
+      const modal = document.getElementById("preview-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("close-preview").addEventListener("click", closePreview);
+    document.getElementById("close-preview-2").addEventListener("click", closePreview);
+    document.getElementById("preview-modal").addEventListener("click", (e) => {
+      if (e.target.id === "preview-modal") closePreview();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+        });
+        btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white";
+        renderCards();
+      });
+    });
+
+    saveCompleted();
+    renderCards();
+  </script>
+</body>
+</html>
