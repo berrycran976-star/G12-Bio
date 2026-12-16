@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 5: Coordination and Response — Conceptual Note Article</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Myanmar', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f6f7fb;
+      color: #0f172a;
+      line-height: 1.75;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+    .concept-box {
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+      border-left: 4px solid #7c3aed;
+    }
+    #three-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="bg-slate-900/95 backdrop-blur text-white border-b border-violet-500/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-violet-500/20 border border-violet-400/40 flex items-center justify-center text-violet-300 shrink-0">
+          <i data-lucide="brain" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-violet-400">Chapter 5 • Detailed Conceptual Note</div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Coordination and Response (ပေါင်းစပ်ညှိနှိုင်းမှုနှင့် တုံ့ပြန်မှု)</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap text-xs">
+        <a href="#sec-3d" class="px-2.5 py-1.5 rounded-lg bg-violet-600/90 hover:bg-violet-500 text-white font-semibold transition">3D Lab</a>
+        <a href="#sec-plant" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">5.1–5.2 Plant PGRs</a>
+        <a href="#sec-nervous" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">5.3 Nervous &amp; Synapse</a>
+        <a href="#sec-eye" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">5.4 Eye</a>
+        <a href="#sec-endocrine" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">5.5 Endocrine</a>
+        <a href="#sec-quiz" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero Summary -->
+    <section class="article-card rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-violet-950 text-white border-0">
+      <div class="max-w-3xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          Hormones, Neurons, Synapses &amp; Sense Organs
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          အပင်ဟော်မုန်းများ၊ အာရုံကြောစနစ်၊ မျက်စိနှင့် ဟော်မုန်းစနစ် အသေးစိတ် လမ်းညွှန်
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          သက်ရှိများသည် ပြင်ပနှင့် အတွင်းပိုင်း ပြောင်းလဲမှု (Stimuli) များကို အာရုံခံ၍ သင့်လျော်စွာ တုံ့ပြန်နိုင်ရန် <strong class="text-emerald-300">အပင်များတွင် PGRs (Auxin, Gibberellin, Cytokinin, Ethylene, ABA) နှင့် Phytochrome</strong> တို့ကို အသုံးပြုပြီး၊ <strong class="text-violet-300">လူသားနှင့် သတ္တဝါများတွင် Nervous System (Neurones &amp; Synapses), Human Eye နှင့် Endocrine System</strong> တို့ဖြင့် ပေါင်းစပ်ညှိနှိုင်းကြသည်။
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Lab -->
+    <section id="sec-3d" class="article-card rounded-2xl p-6 space-y-4 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-700 bg-violet-50 px-2.5 py-1 rounded-md border border-violet-200">
+            Interactive 3D Lab
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1.5">
+            Human Eye, Multipolar Neurone နှင့် Synaptic Cleft 3D ပုံစံငယ်များ
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-model="eye" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-600 text-white shadow-sm transition">
+            1. Human Eye
+          </button>
+          <button type="button" data-model="neurone" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            2. Multipolar Neurone
+          </button>
+          <button type="button" data-model="synapse" class="model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            3. Synaptic Cleft
+          </button>
+          <button type="button" id="toggle-spin" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="Auto-rotate toggle">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="three-viewport" class="relative w-full h-72 sm:h-80 bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
+        <div id="three-fallback" class="hidden absolute inset-0 flex items-center justify-center text-slate-300 text-sm p-4 text-center">
+          3D WebGL Preview (Drag to rotate)
+        </div>
+        <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-[11px] text-violet-300 border border-slate-700 pointer-events-none">
+          Mouse / Touch ဖြင့် ဖိဆွဲ၍ 360° လှည့်ကြည့်နိုင်သည်
+        </div>
+      </div>
+
+      <div id="model-description" class="concept-box rounded-xl p-4 text-sm text-slate-700">
+        <strong class="text-violet-900">Human Eye Cross-Section (5.4):</strong> အဖြူရောင် Sclera နှင့် ရှေ့ဘက် Cornea၊ အပြာရောင် Iris နှင့် Pupil၊ ခရမ်းရောင် Ciliary body နှင့် ကြည်လင်သော Lens (အနီး/အဝေး ချိန်ညှိ) နှင့် အတွင်းဘက် Retina (အဝါရောင် Optic nerve ထွက်ပေါက်) တို့ကို 3D ဖြင့် မြင်နိုင်သည်။
+      </div>
+    </section>
+
+    <!-- Section 5.1-5.2: Plant Coordination -->
+    <section id="sec-plant" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shrink-0">5.2</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Plant Growth Regulators, Germination &amp; Photoperiodism</h2>
+          <p class="text-sm text-slate-600">အပင်ကြီးထွားမှု အဆင့် (၃) ဆင့်၊ ဟော်မုန်း (၅) မျိုး၊ မျိုးစေ့အညှောက်ပေါက်ခြင်းနှင့် Phytochrome</p>
+        </div>
+      </div>
+
+      <!-- 5 PGRs Table -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-emerald-900">5.2.1 Plant Growth Regulators (အပင်ဟော်မုန်း ၅ မျိုး အသေးစိတ်)</h3>
+        <p class="text-sm text-slate-700">
+          အပင်ကြီးထွားမှုတွင် <strong>Cell division</strong> (ဆဲလ်ကွဲပွားခြင်း)၊ <strong>Cell elongation</strong> (ဆဲလ်ရှည်ထွက်ခြင်း) နှင့် <strong>Cell differentiation</strong> (ဆဲလ်အထူးပြုခြင်း) ဟူ၍ အဆင့် (၃) ဆင့်ရှိပြီး အောက်ပါဟော်မုန်း (၅) မျိုးက ထိန်းညှိပေးသည် —
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-3 rounded-tl-xl">PGR (ဟော်မုန်း)</th>
+                <th class="p-3">အဓိက လုပ်ငန်းဆောင်တာ</th>
+                <th class="p-3 rounded-tr-xl">လက်တွေ့/သဘာဝ ဖြစ်စဉ်</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="p-3 font-bold text-emerald-700">1. Auxin (IAA)</td>
+                <td class="p-3">Cell elongation (ဆဲလ်ရှည်ထွက်), Apical dominance</td>
+                <td class="p-3">Phototropism (အလင်းဘက်သို့ ယိုင်ခြင်း — အရိပ်ဘက်တွင် Auxin စု), Rooting, Parthenocarpy</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-bold text-emerald-700">2. Gibberellin (GA₃)</td>
+                <td class="p-3">Stem elongation, Breaking seed dormancy</td>
+                <td class="p-3">အပင်ပုများကို ရှည်စေခြင်း, Bolting, Barley မျိုးစေ့တွင် α-amylase ထုတ်၍ အညှောက်ပေါက်စေခြင်း</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-emerald-700">3. Cytokinin</td>
+                <td class="p-3">Cell division (Cytokinesis), Delay senescence</td>
+                <td class="p-3">အရွက်အိုမင်းမှု နှေးကွေးစေခြင်း, Auxin နှင့်တွဲ၍ Lateral buds များ ထွက်စေခြင်း</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-bold text-amber-700">4. Ethylene (Gas)</td>
+                <td class="p-3">Fruit ripening, Leaf/Fruit abscission</td>
+                <td class="p-3">ဓာတ်ငွေ့ဟော်မုန်းဖြစ်ပြီး အသီးမှည့်စေခြင်း, အရွက်ကြွေစေခြင်း, Triple response</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-rose-700">5. Abscisic Acid (ABA)</td>
+                <td class="p-3">Growth inhibitor, Induces dormancy</td>
+                <td class="p-3">မိုးခေါင်ချိန်တွင် Stomata ပိတ်စေခြင်း (Stress hormone), မျိုးစေ့အိပ်စက်မှု (Dormancy) ထိန်းခြင်း</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Germination & Photoperiodism -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="article-card rounded-2xl p-6 space-y-3">
+          <h3 class="text-lg font-bold text-emerald-900">5.2.2–5.2.3 Seed Dormancy &amp; Germination</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            <strong>Dormancy:</strong> မာကျောသောအစေ့ခွံ၊ မရင့်ကျက်သေးသော Embryo သို့မဟုတ် ABA ဟော်မုန်းကြောင့် မျိုးစေ့အညှောက်မပေါက်သေးဘဲ ငြိမ်နေခြင်း (Scarification, Cold stratification, Gibberellin တို့ဖြင့် ဖြေဖျောက်နိုင်)။
+          </p>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2">
+            <li class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong>Epigeal Germination:</strong> Hypocotyl ရှည်ထွက်၍ Cotyledons များ <strong>မြေပေါ်သို့</strong> ထွက်လာခြင်း (ဥပမာ — ပဲစေ့ Bean, Castor)။</li>
+            <li class="p-2.5 rounded-lg bg-teal-50 border border-teal-200"><strong>Hypogeal Germination:</strong> Epicotyl ရှည်ထွက်ပြီး Cotyledons များ <strong>မြေအောက်တွင်</strong> ကျန်နေခြင်း (ဥပမာ — Pea, Maize, Mango)။</li>
+            <li class="p-2.5 rounded-lg bg-amber-50 border border-amber-200"><strong>Vivipary:</strong> အသီး/မျိုးစေ့သည် မိခင်အပင်ပေါ်တွင် ရှိနေစဉ်ကတည်းက အညှောက်ပေါက်ခြင်း (ဥပမာ — ဒီရေတောပင် <em>Rhizophora</em>)။</li>
+          </ul>
+        </article>
+
+        <!-- Photoperiodism & Phytochrome Interactive -->
+        <article class="article-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-emerald-900">5.2.4–5.2.5 Photoperiodism, Phytochrome &amp; Vernalization</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            အပင်ပန်းပွင့်မှုကို နေ့တာ/ညတာ (အမှန်တကယ်တွင် <strong>ညတာအရှည် Critical night length</strong>) က ထိန်းချုပ်ပြီး <strong>Florigen</strong> ဟော်မုန်းက အရွက်မှ အဖူးဆီသို့ ပို့ဆောင်ပေးသည်။ အအေးဓာတ်ဖြင့် ပန်းပွင့်စေခြင်းကို <strong>Vernalization</strong> ဟု ခေါ်သည်။
+          </p>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-phy="red" class="phy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white">Red Light (660 nm)</button>
+              <button type="button" data-phy="farred" class="phy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700">Far-Red / Dark (730 nm)</button>
+              <button type="button" data-phy="sdp" class="phy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700">SDP vs LDP vs DNP</button>
+            </div>
+            <div id="phy-info" class="p-3 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <strong>Phytochrome Conversion (Red Light 660 nm):</strong> နေ့အချိန် Red light ကြောင့် မလှုပ်ရှားသော <strong>Pᵣ</strong> သည် Active form ဖြစ်သော <strong>P<sub>fr</sub></strong> အဖြစ် ပြောင်းလဲသွားပြီး မျိုးစေ့အညှောက်ပေါက်ခြင်းနှင့် ပန်းပွင့်မှုအချက်ပြမှုကို ဖြစ်စေသည်။
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5.3: Animal Nervous System -->
+    <section id="sec-nervous" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-violet-600 text-white font-bold flex items-center justify-center text-sm shrink-0">5.3</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Human Nervous System, Neurones &amp; Synapses</h2>
+          <p class="text-sm text-slate-600">CNS/PNS, Autonomic (Sympathetic vs Parasympathetic), Reflex Arc &amp; Neurotransmitters</p>
+        </div>
+      </div>
+
+      <!-- CNS/PNS & Reflex Arc -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="article-card rounded-2xl p-6 space-y-3">
+          <h3 class="text-lg font-bold text-violet-900">5.3.1 CNS, PNS &amp; Autonomic Nervous System</h3>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2">
+            <li><strong>CNS (Brain &amp; Spinal Cord):</strong> <strong>Cerebrum</strong> (မှတ်ဉာဏ်၊ အသိဉာဏ်၊ စိတ်ဆန္ဒအလျောက် လှုပ်ရှားမှု)၊ <strong>Cerebellum</strong> (ဟန်ချက်ထိန်းခြင်း)၊ <strong>Medulla oblongata</strong> (အသက်ရှူခြင်း၊ နှလုံးခုန်နှုန်း)၊ <strong>Hypothalamus</strong> (ကိုယ်အပူချိန်/Homeostasis)။</li>
+            <li><strong>PNS:</strong> <strong>12 pairs of Cranial nerves</strong> + <strong>31 pairs of Spinal nerves</strong>။ Voluntary (Somatic) နှင့် Involuntary (Autonomic) ဟူ၍ ခွဲထားသည်။</li>
+            <li><strong>Sympathetic ("Fight or Flight"):</strong> နှလုံးခုန်မြန်၊ သူငယ်အိမ်ကျယ် (Pupil dilates)၊ အစာချေမှုနှေး။</li>
+            <li><strong>Parasympathetic ("Rest &amp; Digest"):</strong> နှလုံးခုန်နှေး၊ သူငယ်အိမ်ကျဉ်း (Pupil constricts)၊ အစာချေမှုမြန်။</li>
+          </ul>
+        </article>
+
+        <!-- Reflex Arc SVG -->
+        <article class="article-card rounded-2xl p-6 space-y-3">
+          <h3 class="text-lg font-bold text-violet-900">Reflex Arc &amp; 3 Neurone Types (5.3.2)</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            <strong>Schwann cells</strong> များက Axon ကို <strong>Myelin sheath</strong> ဖြင့် ပတ်ထားပြီး ကြားရှိ <strong>Nodes of Ranvier</strong> များမှတစ်ဆင့် Impulse ကို ခုန်ကူးစေခြင်း (Saltatory conduction) ဖြင့် မြန်ဆန်စေသည်။
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <svg viewBox="0 0 430 95" class="w-full h-auto" role="img" aria-label="Reflex Arc Pathway">
+              <defs>
+                <marker id="arr-v" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+                  <polygon points="0 0, 6 2.5, 0 5" fill="#7c3aed" />
+                </marker>
+              </defs>
+              <rect x="6" y="28" width="66" height="38" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+              <text x="39" y="50" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Receptor</text>
+
+              <line x1="74" y1="47" x2="96" y2="47" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-v)" />
+              <rect x="98" y="28" width="72" height="38" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+              <text x="134" y="45" font-size="8.5" font-weight="700" fill="#5b21b6" text-anchor="middle">Sensory</text>
+              <text x="134" y="57" font-size="8" fill="#6d28d9" text-anchor="middle">(Unipolar)</text>
+
+              <line x1="172" y1="47" x2="194" y2="47" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-v)" />
+              <rect x="196" y="22" width="76" height="50" rx="7" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2" />
+              <text x="234" y="43" font-size="8.5" font-weight="700" fill="#4c1d95" text-anchor="middle">Spinal Cord</text>
+              <text x="234" y="56" font-size="8" fill="#5b21b6" text-anchor="middle">Relay Neurone</text>
+
+              <line x1="274" y1="47" x2="296" y2="47" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-v)" />
+              <rect x="298" y="28" width="66" height="38" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+              <text x="331" y="45" font-size="8.5" font-weight="700" fill="#5b21b6" text-anchor="middle">Motor</text>
+              <text x="331" y="57" font-size="8" fill="#6d28d9" text-anchor="middle">(Multipolar)</text>
+
+              <line x1="366" y1="47" x2="386" y2="47" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-v)" />
+              <rect x="388" y="28" width="38" height="38" rx="7" fill="#fee2e2" stroke="#e11d48" stroke-width="1.5" />
+              <text x="407" y="50" font-size="8" font-weight="700" fill="#9f1239" text-anchor="middle">Muscle</text>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-600">
+            <strong>Neurone ၃ မျိုး:</strong> <strong>Multipolar</strong> (Motor &amp; Relay), <strong>Bipolar</strong> (Retina/Olfactory), <strong>Unipolar</strong> (Sensory neurones)။
+          </p>
+        </article>
+      </div>
+
+      <!-- 5.3.3 Synapses & Neurotransmitters -->
+      <article class="article-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-violet-900">5.3.3 Synaptic Transmission &amp; 5 Key Neurotransmitters</h3>
+        <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-200 text-xs sm:text-sm text-slate-700">
+          <strong>Synapse လုပ်ဆောင်ပုံ အဆင့်ဆင့်:</strong> Action potential သည် Presynaptic knob သို့ ရောက်ရှိ → <strong>Ca²⁺ channels</strong> ပွင့်၍ Ca²⁺ ဝင် → Synaptic vesicles များ အမြှေးပါးနှင့် ပေါင်းစပ် (Exocytosis) → Neurotransmitter များ <strong>Synaptic cleft</strong> ကို ဖြတ်ကူး → Postsynaptic receptors နှင့် ပေါင်း၍ <strong>Na⁺ channels</strong> ပွင့်ကာ Depolarization (Impulse အသစ်) ဖြစ်ပေါ်သည်။
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="text-violet-900">Acetylcholine (ACh)</strong>
+            <p class="text-slate-600 mt-1">ကြွက်သားကျုံ့ခြင်း (Neuromuscular junction) နှင့် မှတ်ဉာဏ်။</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="text-violet-900">Dopamine</strong>
+            <p class="text-slate-600 mt-1">ပျော်ရွှင်မှု/ဆုလာဘ် (Reward), စိတ်အားထက်သန်မှုနှင့် ကိုယ်လက်လှုပ်ရှားမှု။</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="text-violet-900">Serotonin</strong>
+            <p class="text-slate-600 mt-1">စိတ်ခံစားချက် (Mood), အိပ်စက်ခြင်းနှင့် အစာစားချင်စိတ် ထိန်းညှိမှု။</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="text-violet-900">Endorphins</strong>
+            <p class="text-slate-600 mt-1">သဘာဝ အကိုက်အခဲပျောက်ဆေး (Natural painkillers)။</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <strong class="text-violet-900">Norepinephrine</strong>
+            <p class="text-slate-600 mt-1">နိုးကြားတက်ကြွမှုနှင့် Sympathetic "Fight-or-Flight" တုံ့ပြန်မှု။</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 5.4: Human Eye -->
+    <section id="sec-eye" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center text-sm shrink-0">5.4</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Sense Organs: The Human Eye (မျက်စိ)</h2>
+          <p class="text-sm text-slate-600">Stereoscopic Vision, Pupil Reflex နှင့် Lens Accommodation Simulator</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-700">
+        မျက်စိ၏ <strong>Retina</strong> တွင် မှိန်သောအလင်းနှင့် အဖြူ/အမည်းမြင်နိုင်သော <strong>Rods</strong> နှင့် တောက်ပသောအလင်း/အရောင်မြင်နိုင်သော <strong>Cones</strong> (Fovea တွင် အများဆုံး) ပါရှိသည်။ မျက်လုံးနှစ်လုံး ရှေ့တည့်တည့်ရှိခြင်းကြောင့် အကွာအဝေးနှင့် အတိမ်အနက်ကို 3D မြင်နိုင်သော <strong>Stereoscopic Vision</strong> ရရှိသည်။
+      </p>
+
+      <!-- Interactive Eye Reflex & Accommodation Simulator -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm text-sky-900">Pupil Reflex (Iris Muscles)</strong>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-bright" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white">Bright Light</button>
+              <button type="button" id="btn-dim" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-sky-300 text-sky-800">Dim Light</button>
+            </div>
+          </div>
+          <div id="pupil-info" class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-lg border border-sky-100">
+            <strong>Bright Light (အလင်းစူးချိန်):</strong> <strong>Circular muscles</strong> ကျုံ့ (Contract) ပြီး <strong>Radial muscles</strong> ပြေလျော့ (Relax) → <strong>Pupil ကျဉ်းသွား (Constricts)</strong> ၍ Retina မပျက်စီးအောင် ကာကွယ်သည်။
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm text-indigo-900">Accommodation (Lens Focus)</strong>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-near" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Near Object</button>
+              <button type="button" id="btn-far" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-indigo-300 text-indigo-800">Distant Object</button>
+            </div>
+          </div>
+          <div id="acc-info" class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-lg border border-indigo-100">
+            <strong>Near Object (အနီးကြည့်ချိန်):</strong> <strong>Ciliary muscles</strong> ကျုံ့ (Contract) → <strong>Suspensory ligaments</strong> လျော့ (Slacken) → <strong>Lens ထူ/ခုံးလာ (Thicker)</strong> ၍ အလင်းယိုင်အား များစေသည်။
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5.5: Endocrine System -->
+    <section id="sec-endocrine" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center text-sm shrink-0">5.5</span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">The Endocrine System (ဟော်မုန်းစနစ်)</h2>
+          <p class="text-sm text-slate-600">Steroid vs Water-Soluble Hormones, Major Glands &amp; Nervous vs Endocrine Comparison</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+          <h3 class="font-bold text-rose-900 mb-1">Steroid vs Water-Soluble Hormones</h3>
+          <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+            <li><strong>Steroid Hormones (Lipid-soluble):</strong> Cell membrane ကို ဖြတ်၍ Cytoplasm/Nucleus အတွင်းရှိ Receptor နှင့်ပေါင်းကာ Gene expression ကို တိုက်ရိုက်ပြောင်းလဲ (ဥပမာ — Estrogen, Testosterone, Cortisol)။</li>
+            <li><strong>Water-Soluble / Peptide Hormones:</strong> Membrane ကို မဖြတ်နိုင်ဘဲ မျက်နှာပြင် Receptor နှင့်ပေါင်း၍ <strong>Second Messenger (cAMP)</strong> ကို အသက်သွင်း (ဥပမာ — Insulin, Adrenaline)။</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">Nervous vs Endocrine System</h3>
+          <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+            <li><strong>Nervous:</strong> Electrical impulse (Neurones), အလွန်မြန်ဆန်, တိုတောင်း (Short-lived), Localized target။</li>
+            <li><strong>Endocrine:</strong> Chemical hormones (Bloodstream), ပိုနှေးကွေး, ကြာရှည်ခံ (Long-lasting), Widespread target organs။</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-2.5 rounded-tl-xl">Endocrine Gland</th>
+              <th class="p-2.5">အဓိက Hormones</th>
+              <th class="p-2.5 rounded-tr-xl">လုပ်ငန်းဆောင်တာ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr><td class="p-2.5 font-bold">Pituitary (Master)</td><td class="p-2.5">GH, ADH, TSH, FSH, LH</td><td class="p-2.5">ကြီးထွားမှု (GH), ကျောက်ကပ်ရေပြန်စုပ် (ADH), အခြား Glands များထိန်းချုပ်</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-bold">Thyroid</td><td class="p-2.5">Thyroxine, Calcitonin</td><td class="p-2.5">ဇီဝဖြစ်စဉ်နှုန်း (Basal metabolic rate) နှင့် သွေးတွင်း Ca²⁺ ထိန်းညှိ</td></tr>
+            <tr><td class="p-2.5 font-bold">Pancreas (Islets)</td><td class="p-2.5">Insulin &amp; Glucagon</td><td class="p-2.5">Insulin (သွေးသကြားချ), Glucagon (သွေးသကြားတင် — Glycogen → Glucose)</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-bold">Adrenal</td><td class="p-2.5">Adrenaline (Epinephrine)</td><td class="p-2.5">အရေးပေါ် "Fight-or-Flight" (နှလုံးခုန်မြန်, Glycogenolysis)</td></tr>
+            <tr><td class="p-2.5 font-bold">Gonads (Ovary/Testis)</td><td class="p-2.5">Estrogen, Progesterone, Testosterone</td><td class="p-2.5">မျိုးပွားအင်္ဂါ ဖွံ့ဖြိုးမှုနှင့် Secondary sexual characteristics</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Concept Check Quiz -->
+    <section id="sec-quiz" class="article-card rounded-2xl p-6 space-y-5 scroll-mt-20">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-700 bg-violet-50 px-2.5 py-1 rounded-md border border-violet-200">Self-Check</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Chapter 5 Concept Quiz</h2>
+        </div>
+        <span id="quiz-score" class="text-sm font-bold text-violet-700 bg-violet-50 px-3 py-1 rounded-xl border border-violet-200">Score: 0 / 5</span>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Phytochrome Interactive
+    const PHY_DATA = {
+      red: `<strong>Phytochrome Conversion (Red Light 660 nm):</strong> နေ့အချိန် Red light ကြောင့် မလှုပ်ရှားသော <strong>Pᵣ</strong> သည် Active form ဖြစ်သော <strong>P<sub>fr</sub></strong> အဖြစ် ပြောင်းလဲသွားပြီး မျိုးစေ့အညှောက်ပေါက်ခြင်းနှင့် ပန်းပွင့်မှုအချက်ပြမှုကို ဖြစ်စေသည်။`,
+      farred: `<strong>Far-Red (730 nm) / Darkness:</strong> ညအချိန် အမှောင်ထဲတွင် (သို့) Far-red light ကြောင့် <strong>P<sub>fr</sub></strong> သည် <strong>Pᵣ</strong> အဖြစ်သို့ ပြန်လည်ပြောင်းလဲသွားသည်။ ညတာအရှည်ပေါ်မူတည်၍ P<sub>fr</sub> ပမာဏက ပန်းပွင့်မှုကို ဆုံးဖြတ်ပေးသည်။`,
+      sdp: `<strong>SDP vs LDP vs DNP:</strong> <strong>Short-Day Plants</strong> (စပါး၊ ဂန္ဓမာ) သည် ညတာရှည်မှ ပွင့်ပြီး၊ <strong>Long-Day Plants</strong> (ဂျုံ၊ ဟင်းနုနွယ်) သည် ညတာတိုမှ ပွင့်သည်။ <strong>Day-Neutral Plants</strong> (ခရမ်းချဉ်၊ သခွား) သည် နေ့တာ/ညတာ မရွေး ပွင့်သည်။`
+    };
+    document.querySelectorAll(".phy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".phy-btn").forEach(b => {
+          b.className = "phy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700";
+        });
+        btn.className = "phy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white";
+        document.getElementById("phy-info").innerHTML = PHY_DATA[btn.getAttribute("data-phy")];
+      });
+    });
+
+    // Eye Pupil & Accommodation Simulator
+    document.getElementById("btn-bright").addEventListener("click", () => {
+      document.getElementById("btn-bright").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white";
+      document.getElementById("btn-dim").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-sky-300 text-sky-800";
+      document.getElementById("pupil-info").innerHTML = `<strong>Bright Light (အလင်းစူးချိန်):</strong> <strong>Circular muscles</strong> ကျုံ့ (Contract) ပြီး <strong>Radial muscles</strong> ပြေလျော့ (Relax) → <strong>Pupil ကျဉ်းသွား (Constricts)</strong> ၍ Retina မပျက်စီးအောင် ကာကွယ်သည်။`;
+    });
+    document.getElementById("btn-dim").addEventListener("click", () => {
+      document.getElementById("btn-dim").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white";
+      document.getElementById("btn-bright").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-sky-300 text-sky-800";
+      document.getElementById("pupil-info").innerHTML = `<strong>Dim Light (အလင်းမှိန်ချိန်):</strong> <strong>Radial muscles</strong> ကျုံ့ (Contract) ပြီး <strong>Circular muscles</strong> ပြေလျော့ (Relax) → <strong>Pupil ကျယ်လာ (Dilates)</strong> ၍ အလင်းပိုမိုဝင်ရောက်စေသည်။`;
+    });
+    document.getElementById("btn-near").addEventListener("click", () => {
+      document.getElementById("btn-near").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white";
+      document.getElementById("btn-far").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-indigo-300 text-indigo-800";
+      document.getElementById("acc-info").innerHTML = `<strong>Near Object (အနီးကြည့်ချိန်):</strong> <strong>Ciliary muscles</strong> ကျုံ့ (Contract) → <strong>Suspensory ligaments</strong> လျော့ (Slacken) → <strong>Lens ထူ/ခုံးလာ (Thicker)</strong> ၍ အလင်းယိုင်အား များစေသည်။`;
+    });
+    document.getElementById("btn-far").addEventListener("click", () => {
+      document.getElementById("btn-far").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white";
+      document.getElementById("btn-near").className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-indigo-300 text-indigo-800";
+      document.getElementById("acc-info").innerHTML = `<strong>Distant Object (အဝေးကြည့်ချိန်):</strong> <strong>Ciliary muscles</strong> ပြေလျော့ (Relax) → <strong>Suspensory ligaments</strong> တင်း (Taut) → <strong>Lens ပါး/ပြားသွား (Thinner)</strong> ၍ အလင်းယိုင်အား နည်းစေသည်။`;
+    });
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. မိုးခေါင်ချိန်တွင် Stomata ကို ပိတ်စေပြီး Seed dormancy ကို ဖြစ်ပေါ်စေသော အပင်ဟော်မုန်းမှာ မည်သည်နည်း။",
+        options: ["Gibberellin", "Abscisic Acid (ABA)", "Ethylene"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Abscisic Acid (ABA) သည် Drought stress တွင် Stomata ပိတ်စေသော Stress hormone ဖြစ်သည်။"
+      },
+      {
+        q: "2. Hypogeal germination တွင် Cotyledons များ မည်သည့်နေရာ၌ ကျန်ရှိသနည်း။",
+        options: ["မြေပေါ်သို့ ထွက်လာသည်", "မြေအောက်တွင် ကျန်ရှိသည်", "မိခင်အပင်ပေါ်တွင် အညှောက်ပေါက်သည်"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Hypogeal (ဥပမာ — Maize, Pea) တွင် Cotyledons များ မြေအောက်၌ ကျန်ရှိသည်။"
+      },
+      {
+        q: "3. Synapse တွင် Vesicles များမှ Neurotransmitter ထုတ်လွှတ်ရန် မည်သည့် Ion ဝင်ရောက်ရန် လိုအပ်သနည်း။",
+        options: ["Ca²⁺ (Calcium ions)", "K⁺ (Potassium ions)", "Cl⁻ (Chloride ions)"],
+        ans: 0,
+        exp: "မှန်ကန်ပါသည် — Presynaptic knob ထဲသို့ Ca²⁺ ဝင်ရောက်ခြင်းကြောင့် Exocytosis ဖြစ်ကာ Neurotransmitter ထွက်လာသည်။"
+      },
+      {
+        q: "4. အနီးရှိ အရာဝတ္ထုကို ကြည့်ရှုချိန် (Near Accommodation) တွင် Ciliary muscles နှင့် Lens မည်သို့ ဖြစ်သနည်း။",
+        options: [
+          "Ciliary muscles ပြေလျော့၍ Lens ပါးသွားသည်",
+          "Ciliary muscles ကျုံ့၍ Suspensory ligaments လျော့ကာ Lens ထူ/ခုံးလာသည်",
+          "Iris circular muscles ကျုံ့၍ Lens ပြားသွားသည်"
+        ],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Ciliary muscles ကျုံ့ခြင်းကြောင့် Ligaments လျော့ပြီး Lens ပိုမိုခုံး/ထူလာသည်။"
+      },
+      {
+        q: "5. Cell membrane ကို မဖြတ်သန်းနိုင်ဘဲ Second Messenger (cAMP) မှတစ်ဆင့် အလုပ်လုပ်သော ဟော်မုန်းအမျိုးအစားမှာ မည်သည်နည်း။",
+        options: ["Steroid hormones", "Water-soluble / Peptide hormones (ဥပမာ- Insulin)", "Thyroxine"],
+        ans: 1,
+        exp: "မှန်ကန်ပါသည် — Water-soluble hormones (Insulin, Adrenaline) များသည် Membrane receptor နှင့်ပေါင်း၍ cAMP ကို အသက်သွင်းသည်။"
+      }
+    ];
+    let score = 0;
+    const answered = new Set();
+    document.getElementById("quiz-container").innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="font-semibold text-sm text-slate-900">${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${item.options.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-violet-500 transition">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="quiz-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg"></div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qIdx = Number(btn.getAttribute("data-q"));
+        const oIdx = Number(btn.getAttribute("data-o"));
+        if (answered.has(qIdx)) return;
+        answered.add(qIdx);
+        const item = QUIZ[qIdx];
+        const expEl = document.getElementById(`quiz-exp-${qIdx}`);
+        expEl.classList.remove("hidden");
+        if (oIdx === item.ans) {
+          score++;
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-100 border border-emerald-500 text-emerald-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+          expEl.textContent = item.exp;
+        } else {
+          btn.className = "quiz-opt text-left px-3 py-2 rounded-lg text-xs font-semibold bg-rose-100 border border-rose-500 text-rose-900";
+          expEl.className = "text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200";
+          expEl.textContent = "မှားယွင်းနေပါသည်။ " + item.exp;
+        }
+        document.getElementById("quiz-score").textContent = `Score: ${score} / ${QUIZ.length}`;
+      });
+    });
+
+    // Three.js 3D Lab
+    let scene, camera, renderer, activeGroup;
+    let autoSpin = true;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    const MODEL_DESCS = {
+      eye: `<strong class="text-violet-900">Human Eye Cross-Section (5.4):</strong> အဖြူရောင် Sclera နှင့် ရှေ့ဘက် Cornea၊ အပြာရောင် Iris နှင့် Pupil၊ ခရမ်းရောင် Ciliary body နှင့် ကြည်လင်သော Lens (အနီး/အဝေး ချိန်ညှိ) နှင့် အတွင်းဘက် Retina (အဝါရောင် Optic nerve ထွက်ပေါက်) တို့ကို 3D ဖြင့် မြင်နိုင်သည်။`,
+      neurone: `<strong class="text-emerald-900">Multipolar Neurone &amp; Myelin Sheath (5.3.2):</strong> ခရမ်းရောင် Cell body (Soma) မှ ဖြာထွက်နေသော Dendrites များ၊ ရှည်လျားသော Axon ပေါ်တွင် အစိမ်းရောင် Schwann cell Myelin sheaths များနှင့် ကြားရှိ Nodes of Ranvier များ။`,
+      synapse: `<strong class="text-amber-900">Synaptic Cleft &amp; Neurotransmitters (5.3.3):</strong> အပေါ်ဘက် Presynaptic knob ထဲမှ Synaptic vesicles များသည် Synaptic cleft ကို ဖြတ်ကူး၍ အောက်ဘက် Postsynaptic receptors (အစိမ်းရောင်) များဆီသို့ Neurotransmitters (အဝါရောင်) များ ထုတ်လွှတ်နေပုံ။`
+    };
+
+    function initThree() {
+      const container = document.getElementById("three-viewport");
+      if (!window.THREE) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+        return;
+      }
+      try {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020617);
+        const w = container.clientWidth || 640;
+        const h = container.clientHeight || 320;
+        camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 0.8, 8.5);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.insertBefore(renderer.domElement, container.firstChild);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const d1 = new THREE.DirectionalLight(0xa78bfa, 1.0);
+        d1.position.set(5, 8, 6);
+        scene.add(d1);
+        const d2 = new THREE.DirectionalLight(0x38bdf8, 0.7);
+        d2.position.set(-6, -4, -4);
+        scene.add(d2);
+
+        buildEyeModel();
+
+        renderer.domElement.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging || !activeGroup) return;
+          activeGroup.rotation.y += (e.clientX - prevMouse.x) * 0.01;
+          activeGroup.rotation.x += (e.clientY - prevMouse.y) * 0.01;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener("resize", () => {
+          const nw = container.clientWidth;
+          const nh = container.clientHeight;
+          if (nw > 0 && nh > 0) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        });
+
+        animate();
+      } catch (e) {
+        document.getElementById("three-fallback").classList.remove("hidden");
+      }
+    }
+
+    function resetGroup() {
+      if (activeGroup) scene.remove(activeGroup);
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+    }
+
+    function buildEyeModel() {
+      resetGroup();
+      const sclera = new THREE.Mesh(
+        new THREE.SphereGeometry(2.0, 28, 28),
+        new THREE.MeshPhongMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.25 })
+      );
+      const wire = new THREE.Mesh(
+        new THREE.SphereGeometry(2.02, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0x94a3b8, wireframe: true, transparent: true, opacity: 0.2 })
+      );
+      // Iris ring
+      const iris = new THREE.Mesh(
+        new THREE.TorusGeometry(0.65, 0.22, 16, 32),
+        new THREE.MeshPhongMaterial({ color: 0x0284c7 })
+      );
+      iris.position.set(0, 0, 1.82);
+
+      // Biconvex Lens
+      const lens = new THREE.Mesh(
+        new THREE.SphereGeometry(0.7, 20, 20),
+        new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72 })
+      );
+      lens.scale.set(1.0, 1.0, 0.48);
+      lens.position.set(0, 0, 1.25);
+
+      // Optic Nerve (back)
+      const nerve = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.32, 1.4, 16),
+        new THREE.MeshPhongMaterial({ color: 0xfacc15 })
+      );
+      nerve.rotation.x = Math.PI / 2;
+      nerve.position.set(0.3, -0.2, -2.4);
+
+      activeGroup.add(sclera, wire, iris, lens, nerve);
+      activeGroup.rotation.y = -0.5;
+    }
+
+    function buildNeuroneModel() {
+      resetGroup();
+      // Soma
+      const soma = new THREE.Mesh(
+        new THREE.SphereGeometry(0.75, 20, 20),
+        new THREE.MeshPhongMaterial({ color: 0x7c3aed })
+      );
+      soma.position.set(-2.0, 0, 0);
+
+      // Dendrites
+      [[-2.8, 0.7, 0.2], [-2.9, -0.5, 0.3], [-2.5, 0.4, -0.7], [-2.6, -0.6, -0.5]].forEach(p => {
+        const d = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.1, 1.0, 8), new THREE.MeshPhongMaterial({ color: 0xa78bfa }));
+        d.position.set(p[0], p[1], p[2]);
+        d.rotation.z = 0.8;
+        activeGroup.add(d);
+      });
+
+      // Axon + Myelin sheaths
+      const axon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.1, 4.6, 12),
+        new THREE.MeshPhongMaterial({ color: 0xe2e8f0 })
+      );
+      axon.rotation.z = Math.PI / 2;
+      axon.position.set(0.5, 0, 0);
+
+      [-0.8, 0.4, 1.6].forEach(x => {
+        const myelin = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.32, 0.85, 16),
+          new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.82 })
+        );
+        myelin.rotation.z = Math.PI / 2;
+        myelin.position.set(x, 0, 0);
+        activeGroup.add(myelin);
+      });
+
+      activeGroup.add(soma, axon);
+    }
+
+    function buildSynapseModel() {
+      resetGroup();
+      // Presynaptic bulb
+      const pre = new THREE.Mesh(
+        new THREE.SphereGeometry(1.5, 24, 24),
+        new THREE.MeshPhongMaterial({ color: 0x6366f1, transparent: true, opacity: 0.45 })
+      );
+      pre.position.set(0, 1.4, 0);
+
+      // Postsynaptic membrane
+      const post = new THREE.Mesh(
+        new THREE.BoxGeometry(4.2, 0.45, 2.2),
+        new THREE.MeshPhongMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.75 })
+      );
+      post.position.set(0, -1.2, 0);
+
+      // Receptors
+      [-1.1, 0, 1.1].forEach(x => {
+        const rec = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.45), new THREE.MeshPhongMaterial({ color: 0x10b981 }));
+        rec.position.set(x, -0.82, 0);
+        activeGroup.add(rec);
+      });
+
+      // Neurotransmitters in cleft
+      [[-1.0, 0.1, 0.2], [-0.3, -0.3, -0.2], [0.2, 0.2, 0.3], [0.9, -0.2, 0], [0, 0.6, 0.1]].forEach(p => {
+        const nt = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), new THREE.MeshPhongMaterial({ color: 0xfacc15 }));
+        nt.position.set(p[0], p[1], p[2]);
+        activeGroup.add(nt);
+      });
+
+      activeGroup.add(pre, post);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (autoSpin && !isDragging && activeGroup) activeGroup.rotation.y += 0.006;
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    document.querySelectorAll(".model-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-model");
+        document.querySelectorAll(".model-btn").forEach(b => {
+          b.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        });
+        btn.className = "model-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-600 text-white shadow-sm transition";
+        document.getElementById("model-description").innerHTML = MODEL_DESCS[m];
+        if (!scene) return;
+        if (m === "eye") buildEyeModel();
+        else if (m === "neurone") buildNeuroneModel();
+        else buildSynapseModel();
+      });
+    });
+
+    document.getElementById("toggle-spin").addEventListener("click", () => { autoSpin = !autoSpin; });
+
+    if (window.lucide) lucide.createIcons();
+    initThree();
+  </script>
+</body>
+</html>
